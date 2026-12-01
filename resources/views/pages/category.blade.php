@@ -123,39 +123,6 @@
 </nav>
 @endif
 
-@if ($start || count($intro) > 1)
-<!-- WHERE TO START -->
-<section class="nx-sec cx-start">
-  <div class="container cx-start-in">
-    <div class="cx-start-copy" data-reveal>
-      <span class="nx-kicker">{{ $t('Where to start', 'من أين تبدأ') }}</span>
-      @if ($start)<h2 class="nx-h2">{{ $start['heading'] }}</h2>@endif
-      @foreach (array_slice($intro, 1) as $line)
-      <p class="cx-callout">{!! $rich($line) !!}</p>
-      @endforeach
-      @foreach ($start['text'] ?? [] as $line)
-      <p>{!! $rich($line) !!}</p>
-      @endforeach
-    </div>
-    @if (! empty($start['picks']))
-    <div class="cx-picks">
-      <div class="cx-picks-head"><span>{{ $t('Popular courses', 'دورات مطلوبة') }}</span><span>{{ $t('Days', 'الأيام') }}</span><span>{{ $t('Best for', 'الأنسب لـ') }}</span></div>
-      @foreach ($start['picks'] as [$pickSlug, $pickTitle, $pickFor])
-      @php($pick = Catalog::find($pickSlug))
-      @continue(! $pick)
-      <a class="cx-pick nx-spot" href="{{ Catalog::url($pick, $ar) }}" data-reveal>
-        <span class="cx-pick-n">{{ sprintf('%02d', $loop->iteration) }}</span>
-        <b>{{ $pickTitle }}</b>
-        <span class="cx-pick-days">{{ Catalog::duration($pick['days'], $ar) }}</span>
-        <small>{{ $pickFor }}</small>
-      </a>
-      @endforeach
-    </div>
-    @endif
-  </div>
-</section>
-@endif
-
 <!-- COURSES -->
 <section class="section cat-courses" id="cat-courses" data-none="{{ $t('No course matches your search.', 'لا توجد دورة تطابق بحثك.') }}">
   <div class="container">
@@ -182,6 +149,39 @@
     <p class="cat-empty" hidden></p>
   </div>
 </section>
+
+@if ($start || count($intro) > 1)
+<!-- WHERE TO START -->
+<section class="nx-sec cx-start">
+  <div class="container cx-start-in">
+    <div class="cx-start-copy" data-reveal>
+      <span class="nx-kicker">{{ $t('Where to start', 'من أين تبدأ') }}</span>
+      @if ($start)<h2 class="nx-h2">{{ $start['heading'] }}</h2>@endif
+      @foreach (array_slice($intro, 1) as $line)
+      <p class="cx-callout">{!! $rich($line) !!}</p>
+      @endforeach
+      @foreach ($start['text'] ?? [] as $line)
+      <p>{!! $rich($line) !!}</p>
+      @endforeach
+    </div>
+    @if (! empty($start['picks']))
+    <div class="cx-picks">
+      <div class="cx-picks-head"><span>{{ $t('Popular courses', 'دورات مطلوبة') }}</span><span>{{ $maxDays >= 30 ? $t('Duration', 'المدة') : $t('Days', 'الأيام') }}</span><span>{{ $t('Best for', 'الأنسب لـ') }}</span></div>
+      @foreach ($start['picks'] as [$pickSlug, $pickTitle, $pickFor])
+      @php($pick = Catalog::find($pickSlug))
+      @continue(! $pick)
+      <a class="cx-pick nx-spot" href="{{ Catalog::url($pick, $ar) }}" data-reveal>
+        <span class="cx-pick-n">{{ sprintf('%02d', $loop->iteration) }}</span>
+        <b>{{ $pickTitle }}</b>
+        <span class="cx-pick-days">{{ Catalog::duration($pick['days'], $ar) }}</span>
+        <small>{{ $pickFor }}</small>
+      </a>
+      @endforeach
+    </div>
+    @endif
+  </div>
+</section>
+@endif
 
 @if ($chapters)
 <!-- GUIDE: sticky nav + chapters -->
