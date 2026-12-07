@@ -39,16 +39,21 @@ class SiteTest extends TestCase
 
     public function test_seo_overrides_replace_the_page_defaults(): void
     {
-        $this->get('/about')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+        // By default only search engines get noindex; audit crawlers may crawl.
+        $this->get('/about')
+            ->assertSee('<meta name="robots" content="index, follow">', false)
+            ->assertSee('<meta name="googlebot" content="noindex, nofollow">', false);
 
-        SeoMeta::create(['path' => '/about', 'title' => 'About CompuBase & Team', 'description' => 'Custom description', 'robots' => 'index, follow']);
+        SeoMeta::create(['path' => '/about', 'title' => 'About CompuBase & Team', 'description' => 'Custom description', 'robots' => 'noindex, follow']);
         $this->get('/about')
             ->assertSee('<title>About CompuBase &amp; Team</title>', false)
             ->assertSee('<meta name="description" content="Custom description">', false)
-            ->assertSee('<meta name="robots" content="index, follow">', false);
+            ->assertSee('<meta name="robots" content="noindex, follow">', false);
 
         Settings::set('robots', 'index, follow');
-        $this->get('/contact')->assertSee('<meta name="robots" content="index, follow">', false);
+        $this->get('/contact')
+            ->assertSee('<meta name="robots" content="index, follow">', false)
+            ->assertDontSee('name="googlebot"', false);
     }
 
     public function test_page_titles_are_not_double_escaped(): void

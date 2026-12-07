@@ -16,7 +16,21 @@
     $metaImage = $seo?->og_image ?: $section('og_image') ?: asset('images/logo.png');
     $analyticsId = App\Support\Settings::get('google_analytics_id');
 @endphp
-<meta name="robots" content="{{ $seo?->robots ?: ($section('robots') ?: App\Support\Settings::get('robots')) }}">
+@php
+    $pageRobots = $seo?->robots ?: $section('robots');
+    $siteRobots = App\Support\Settings::get('robots');
+    // While the whole site is kept out of search engines, only the search engines
+    // get the noindex (through their own tags), so SEO audit crawlers can still crawl it.
+    $crawlOnly = ! $pageRobots && preg_match('/noindex|nofollow|none/', $siteRobots);
+@endphp
+@if ($crawlOnly)
+<meta name="robots" content="index, follow">
+@foreach (['googlebot', 'bingbot', 'yandex', 'baiduspider'] as $bot)
+<meta name="{{ $bot }}" content="{{ $siteRobots }}">
+@endforeach
+@else
+<meta name="robots" content="{{ $pageRobots ?: $siteRobots }}">
+@endif
 <title>{{ $metaTitle }}</title>
 <meta name="description" content="{{ $metaDescription }}">
 @if ($seo?->keywords)<meta name="keywords" content="{{ $seo->keywords }}">@endif
