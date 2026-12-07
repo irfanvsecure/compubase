@@ -12,6 +12,14 @@
     $seo = App\Support\Seo::current();
     $section = fn (string $name, string $default = '') => html_entity_decode(trim(View::yieldContent($name, $default)), ENT_QUOTES | ENT_HTML5);
     $metaTitle = $seo?->title ?: $section('title', 'CompuBase Training Center — Professional Training Courses in Abu Dhabi');
+    // Search engines cut titles over about 70 characters: shorten the brand suffix of a
+    // long page title, then drop it. Titles saved as SEO overrides are used as written.
+    if (! $seo?->title && mb_strlen($metaTitle) > 70) {
+        $metaTitle = preg_replace(['/ — CompuBase Training Center(, Abu Dhabi)?$/u', '/ — مركز كمبيوبيس للتدريب(، أبوظبي)?$/u'], [' — CompuBase', ' — كمبيوبيس'], $metaTitle);
+        if (mb_strlen($metaTitle) > 70) {
+            $metaTitle = preg_replace('/ — (CompuBase|كمبيوبيس)$/u', '', $metaTitle);
+        }
+    }
     $metaDescription = $seo?->description ?: $section('description', 'CompuBase Training Center in Abu Dhabi. Professional certification, IT, and language courses.');
     $metaImage = $seo?->og_image ?: $section('og_image') ?: asset('images/logo.png');
     $analyticsId = App\Support\Settings::get('google_analytics_id');
@@ -36,10 +44,12 @@
 @if ($seo?->keywords)<meta name="keywords" content="{{ $seo->keywords }}">@endif
 @php
     // Every page has an English and an Arabic twin (/x and /ar/x). Blog posts are written
-    // per language with their own slugs, so they get no language alternates.
+    // per language with their own slugs, so they get no language alternates. Neither do
+    // addresses with a query string (?course=, ?category=, ?go=): their canonical is the
+    // plain page, and hreflang belongs on the canonical page only.
     $hreflangPath = trim(request()->path(), '/');
     $hreflangPath = $hreflangPath === 'ar' ? '' : (Str::startsWith($hreflangPath, 'ar/') ? substr($hreflangPath, 3) : $hreflangPath);
-    $hreflangOn = ! request()->routeIs('blog.post', 'blog-ar.post', 'blog.preview');
+    $hreflangOn = ! request()->routeIs('blog.post', 'blog-ar.post', 'blog.preview') && request()->getQueryString() === null;
     $hreflangEn = rtrim(url('/'), '/').($hreflangPath === '' ? '/' : '/'.$hreflangPath);
     $hreflangAr = rtrim(url('/'), '/').'/ar'.($hreflangPath === '' ? '' : '/'.$hreflangPath);
     $hreflangSelf = request()->is('ar', 'ar/*') ? $hreflangAr : $hreflangEn;

@@ -322,7 +322,7 @@
   </div>
 </section>
 
-<script src="{{ asset('js/home.js') }}?v={{ filemtime(base_path('js/home.js')) }}" defer></script>
+<script src="{{ asset('js/home.min.js') }}?v={{ filemtime(base_path('js/home.min.js')) }}" defer></script>
 </div><!-- /nx -->
 
 @include('partials.site-footer')

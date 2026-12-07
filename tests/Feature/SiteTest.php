@@ -87,6 +87,26 @@ class SiteTest extends TestCase
             ->assertDontSee(url('/corporate').'<', false);
 
         $this->get('/robots.txt')->assertOk()->assertSee('User-agent: *')->assertSee('Sitemap: '.url('sitemap.xml'));
+        $this->get('/llms.txt')->assertOk()->assertSee('# CompuBase Training Center')->assertSee(url('/course-category/'), false);
+    }
+
+    public function test_www_moves_to_the_bare_domain_and_https_gets_hsts(): void
+    {
+        $this->get('http://www.compubasetraining.ae/about?x=1')->assertStatus(301)->assertRedirect('http://compubasetraining.ae/about?x=1');
+        $this->get('https://compubasetraining.ae/about')->assertOk()->assertHeader('Strict-Transport-Security');
+        $this->get('http://compubasetraining.ae/about')->assertHeaderMissing('Strict-Transport-Security');
+    }
+
+    public function test_hreflang_only_on_pages_without_a_query_string(): void
+    {
+        $this->get('/contact')->assertSee('hreflang="ar"', false);
+        $this->get('/contact?course=emotional-intelligence')->assertDontSee('hreflang=', false)->assertSee('<link rel="canonical" href="'.url('/contact').'">', false);
+    }
+
+    public function test_long_titles_lose_the_brand_suffix(): void
+    {
+        $this->get('/course/accounting-and-finance-policies-and-procedures')
+            ->assertSee('<title>Accounting and Finance Policies and Procedures — CompuBase</title>', false);
     }
 
     public function test_old_wordpress_addresses_move_to_their_new_pages(): void

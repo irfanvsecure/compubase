@@ -26,11 +26,11 @@
       <ul>
         <li><a href="{{ route('home-ar') }}">الرئيسية</a></li>
         @include('partials.nav-courses', ['ar' => true])
-        <li><a href="{{ route('home-ar', ['go' => 'corporate']) }}">التدريب المؤسسي</a></li>
+        <li><a href="{{ route('corporate-ar') }}">التدريب المؤسسي</a></li>
         <li><a href="{{ route('partners-ar') }}">شركاؤنا</a></li>
         <li><a href="{{ route('schedule-ar') }}">جدول الدورات</a></li>
         <li><a href="{{ route('about-ar') }}">من نحن</a></li>
-        <li><a href="{{ route('home-ar', ['go' => 'contact']) }}">اتصل بنا</a></li>
+        <li><a href="{{ route('contact-ar') }}">اتصل بنا</a></li>
       </ul>
     </nav>
     <div class="header-actions">

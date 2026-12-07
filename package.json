@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "minify": "esbuild js/home.js --minify --outfile=js/home.min.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

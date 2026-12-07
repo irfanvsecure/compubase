@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\ApplyPageTexts;
+use App\Http\Middleware\CanonicalHost;
 use App\Models\Redirect;
 use App\Support\Seo;
 use Illuminate\Foundation\Application;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(CanonicalHost::class);
         $middleware->web(append: [ApplyPageTexts::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

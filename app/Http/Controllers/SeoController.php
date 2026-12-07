@@ -41,6 +41,46 @@ class SeoController extends Controller
         return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
+    /** llms.txt (llmstxt.org): a short Markdown guide to the site for AI assistants. */
+    public function llms(): Response
+    {
+        $link = fn (string $title, string $path, string $note = '') => '- ['.$title.']('.url($path).')'.($note ? ': '.$note : '');
+
+        $lines = [
+            '# CompuBase Training Center',
+            '',
+            '> Professional training center in Abu Dhabi, UAE. More than 500 instructor-led courses in English and Arabic: management and leadership, HR, finance and accounting, project management, IT, cyber security, AI and languages. Morning and evening classes, Monday to Friday, plus corporate training for companies.',
+            '',
+            'Every page has an Arabic version under /ar. Phone: +971 2 677 1117.',
+            '',
+            '## Main pages',
+            '',
+            $link('All courses', '/courses', 'searchable catalog of every course'),
+            $link('Course categories', '/categories'),
+            $link('Course schedule', '/schedule', 'upcoming course dates'),
+            $link('Corporate training', '/corporate', 'in-house training for organizations'),
+            $link('Partners and accreditations', '/partners'),
+            $link('About us', '/about'),
+            $link('Contact', '/contact', 'register for a course or ask a question'),
+            '',
+            '## Course categories',
+            '',
+        ];
+        foreach (Catalog::categories() as $slug => $category) {
+            $lines[] = $link($category['en'], '/course-category/'.$slug);
+        }
+        $lines = array_merge($lines, [
+            '',
+            '## Optional',
+            '',
+            $link('Blog', '/blog'),
+            $link('Arabic site', '/ar'),
+            $link('Sitemap', '/sitemap.xml', 'every course page'),
+        ]);
+
+        return response(implode("\n", $lines)."\n")->header('Content-Type', 'text/plain; charset=UTF-8');
+    }
+
     public function robots(): Response
     {
         $body = rtrim(Settings::get('robots_txt'))."\n\nSitemap: ".url('sitemap.xml')."\n";

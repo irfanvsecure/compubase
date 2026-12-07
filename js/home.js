@@ -1,4 +1,5 @@
-/* Home page only: reveals, count-ups, sticky programme story, spotlight cards, scroll progress, FAQ animation. */
+/* Home page only: reveals, count-ups, sticky programme story, spotlight cards, scroll progress, FAQ animation.
+   Pages load js/home.min.js: run "npm run minify" after changing this file. */
 (function () {
   const root = document.querySelector('.nx');
   if (!root) return;
