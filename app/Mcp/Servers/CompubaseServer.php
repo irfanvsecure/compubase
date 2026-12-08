@@ -23,7 +23,7 @@ Page text: every page's wording can be changed. Category pages (/course-category
 
 Internal links: in category copy and course documents write link markers — [[course-slug|text]], [[cat:category-slug|text]], [[post:post-slug|text]], [[page:contact|text]], [[/any/path|text]], [[#section-id|text]] or [[https://…|text]]. On any other page, update_page_text with link turns existing words into a link. get_page_text shows every link and where it points. Link Arabic pages to Arabic paths (/ar/...).
 
-SEO: list_pages gives every page path; get_seo shows what a page shows search engines now; update_seo overrides it. The whole site is kept out of search engines (SEO audit crawlers may still crawl it) until the "robots" setting is "index, follow" (update_settings) — only change it when the owner asks.
+SEO: list_pages gives every page path; get_seo shows what a page shows search engines now; update_seo overrides it. The whole site is hidden from search engines until the "robots" setting is "index, follow" (update_settings) — only change it when the owner asks.
 
 Website forms (course enquiries, corporate proposal requests, calendar requests) are saved and emailed to the "enquiry_email" setting; list_enquiries shows them.
 

@@ -9,7 +9,7 @@ use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 
-#[Description('Change site-wide settings. "robots" is the robots meta tag of every page without its own: "noindex, nofollow" (the default) keeps search engines from listing the site (SEO audit crawlers may still crawl it); "index, follow" lets them list it — confirm with the owner before changing it. Only the settings you send change.')]
+#[Description('Change site-wide settings. "robots" is the robots meta tag of every page without its own: the site is hidden from search engines ("noindex, nofollow") until it is set to "index, follow" — confirm with the owner before changing it. Only the settings you send change.')]
 class UpdateSettings extends SiteTool
 {
     protected string $name = 'update_settings';

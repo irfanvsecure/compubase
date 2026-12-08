@@ -39,10 +39,7 @@ class SiteTest extends TestCase
 
     public function test_seo_overrides_replace_the_page_defaults(): void
     {
-        // By default only search engines get noindex; audit crawlers may crawl.
-        $this->get('/about')
-            ->assertSee('<meta name="robots" content="index, follow">', false)
-            ->assertSee('<meta name="googlebot" content="noindex, nofollow">', false);
+        $this->get('/about')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
 
         SeoMeta::create(['path' => '/about', 'title' => 'About CompuBase & Team', 'description' => 'Custom description', 'robots' => 'noindex, follow']);
         $this->get('/about')
@@ -92,9 +89,10 @@ class SiteTest extends TestCase
 
     public function test_www_moves_to_the_bare_domain_and_https_gets_hsts(): void
     {
-        $this->get('http://www.compubasetraining.ae/about?x=1')->assertStatus(301)->assertRedirect('http://compubasetraining.ae/about?x=1');
+        $this->get('http://www.compubasetraining.ae/about?x=1')->assertStatus(301)->assertRedirect('https://compubasetraining.ae/about?x=1');
+        $this->get('http://compubasetraining.ae/about')->assertStatus(301)->assertRedirect('https://compubasetraining.ae/about')->assertHeaderMissing('Strict-Transport-Security');
         $this->get('https://compubasetraining.ae/about')->assertOk()->assertHeader('Strict-Transport-Security');
-        $this->get('http://compubasetraining.ae/about')->assertHeaderMissing('Strict-Transport-Security');
+        $this->get('http://localhost/about')->assertOk();
     }
 
     public function test_hreflang_only_on_pages_without_a_query_string(): void

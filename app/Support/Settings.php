@@ -8,9 +8,8 @@ use App\Models\Setting;
 class Settings
 {
     public const DEFAULTS = [
-        // The robots meta tag on every page without its own. While it is "noindex, nofollow"
-        // search engines (Google, Bing, Yandex, Baidu) are told not to index the site, but
-        // SEO audit crawlers may still crawl it. "index, follow" lets search engines list it.
+        // The robots meta tag on every page without its own. The site stays out of
+        // search engines until this is set to "index, follow".
         'robots' => 'noindex, nofollow',
         // robots.txt; the sitemap line is added after it.
         'robots_txt' => "User-agent: *\nDisallow:",
