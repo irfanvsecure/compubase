@@ -18,7 +18,8 @@
       @foreach ([false, true] as $copy)
       @foreach ($partners as $p)
       <a class="logo-item" href="{{ route($ar ? 'partners-ar' : 'partners') }}#{{ $p['group'] }}" @if ($copy) aria-hidden="true" tabindex="-1" @endif title="{{ $ar ? $p['ar'] : $p['en'] }}">
-        <img src="{{ asset('images/partners/'.$p['slug'].'.png') }}" alt="{{ $copy ? '' : ($ar ? $p['ar'] : $p['en']) }}" loading="lazy">
+        @php([$w, $h] = @getimagesize(base_path('images/partners/'.$p['slug'].'.png')) ?: [null, null])
+        <img src="{{ asset('images/partners/'.$p['slug'].'.png') }}" @if ($w) width="{{ $w }}" height="{{ $h }}" @endif alt="{{ $copy ? '' : ($ar ? $p['ar'] : $p['en']) }}" loading="lazy">
       </a>
       @endforeach
       @endforeach

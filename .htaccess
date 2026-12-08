@@ -5,8 +5,14 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # CSS, JS, images and uploaded images live next to this file, outside public/.
-    RewriteRule ^(css|js|images|uploads)/ - [L]
+    # Browsers that accept WebP get the smaller WebP copy of a JPEG or PNG when one exists
+    # ("photo.jpg.webp", made by php artisan images:webp and on upload).
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_FILENAME}.webp -f
+    RewriteRule ^(images|uploads)/(.+\.(?:jpe?g|png))$ $1/$2.webp [NC,T=image/webp,L]
+
+    # CSS, JS, fonts, images and uploaded images live next to this file, outside public/.
+    RewriteRule ^(css|js|fonts|images|uploads)/ - [L]
 
     # Already inside public/ (front controller or a real file there).
     RewriteRule ^public/ - [L]
@@ -20,4 +26,22 @@
     # LiteSpeed does not re-run public/.htaccess after the rewrite.
     # No RewriteBase: this works both in /compubase on XAMPP and at the domain root.
     RewriteRule ^ public/index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Static files are kept by browsers for a year. CSS and JS carry ?v=<file time>, so a
+    # change reaches visitors at once; replace an image under a new name for the same effect.
+    <FilesMatch "\.(css|js|jpe?g|png|webp|gif|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000"
+        Header unset Expires
+    </FilesMatch>
+    # The same image address can answer with JPEG/PNG or WebP, depending on the browser.
+    <FilesMatch "\.(jpe?g|png|webp)$">
+        Header merge Vary Accept
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    # Compress text responses (the live LiteSpeed server does this already; Apache needs it).
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
 </IfModule>

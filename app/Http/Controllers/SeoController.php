@@ -47,6 +47,30 @@ class SeoController extends Controller
         return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
+    /** The course list the home page's search and cards use, kept out of the page's HTML. */
+    public static function courseDataScript(bool $ar): string
+    {
+        return 'window.COURSE_DATA='.json_encode(Catalog::forScript($ar), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG).';';
+    }
+
+    /** Address of the course list script; ?v changes with the list, so browsers may keep it a year. */
+    public static function courseDataUrl(bool $ar): string
+    {
+        return route('course-data', ['lang' => $ar ? 'ar' : 'en', 'v' => substr(md5(self::courseDataScript($ar)), 0, 10)]);
+    }
+
+    public function courseData(\Illuminate\Http\Request $request): Response
+    {
+        $ar = $request->query('lang') === 'ar';
+        $script = self::courseDataScript($ar);
+        $current = substr(md5($script), 0, 10) === $request->query('v');
+
+        return response($script)
+            ->header('Content-Type', 'application/javascript; charset=UTF-8')
+            // An old ?v gets today's list, but only for a short while.
+            ->header('Cache-Control', $current ? 'public, max-age=31536000, immutable' : 'public, max-age=300');
+    }
+
     /** llms.txt (llmstxt.org): a short Markdown guide to the site for AI assistants. */
     public function llms(): Response
     {

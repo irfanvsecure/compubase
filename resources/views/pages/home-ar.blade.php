@@ -43,6 +43,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 <!-- ================= HOMEPAGE ================= -->
 @use('App\Support\Catalog')
@@ -91,7 +92,7 @@
       </dl>
     </div>
     <div class="nx-collage" data-parallax>
-      <figure class="nx-shot nx-shot-a"><img src="{{ url('uploads/2026/10/trainer-presenting-to-professionals-abu-dhabi-zymcwu.jpg') }}" alt="مدرّب يقدّم عرضاً لمهنيين في قاعة كمبيوبيس المطلّة على أبوظبي"></figure>
+      <figure class="nx-shot nx-shot-a"><img src="{{ url('uploads/2026/10/trainer-presenting-to-professionals-abu-dhabi-zymcwu.jpg') }}" fetchpriority="high" alt="مدرّب يقدّم عرضاً لمهنيين في قاعة كمبيوبيس المطلّة على أبوظبي"></figure>
       <figure class="nx-shot nx-shot-b"><img src="{{ url('uploads/2026/10/emirati-trainees-it-computer-lab-r0o03n.jpg') }}" alt="متدربون إماراتيون يعملون على الحواسيب في مختبر تقنية المعلومات بكمبيوبيس"></figure>
       <figure class="nx-shot nx-shot-c"><img src="{{ url('uploads/2026/10/emirati-professionals-group-discussion-laptops-yh21uf.jpg') }}" alt="مهنيون إماراتيون في نقاش ضمن مجموعة صغيرة"></figure>
       <div class="nx-float nx-float-1"><span class="nx-float-ico">☀</span><div><b>صباحاً أو مساءً</b><small>اختر المجموعة التي تناسب عملك</small></div></div>
@@ -432,6 +433,7 @@
 </div><!-- /page-home -->
 
 <!-- 18 FOOTER -->
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

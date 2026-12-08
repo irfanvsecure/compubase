@@ -50,6 +50,7 @@
 @php($alt = route($doc.($ar ? '' : '-ar')))
 <div class="page active" id="pg-{{ $doc }}" @if ($ar) dir="rtl" lang="ar" @else lang="en" @endif>
 @include('partials.site-header')
+<main id="main">
 
 <div class="crumbs"><div class="container"><a href="{{ route($ar ? 'home-ar' : 'home') }}">{{ $t('Home', 'الرئيسية') }}</a><span>/</span><b style="color:var(--navy)">{{ $name }}</b></div></div>
 
@@ -72,6 +73,7 @@
   </div>
 </section>
 
+</main>
 @include('partials.site-footer')
 </div>
 @endsection

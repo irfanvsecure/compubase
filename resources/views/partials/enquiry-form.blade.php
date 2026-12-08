@@ -37,16 +37,16 @@
   @else
   <div class="field"><label>{{ $t('Mobile', 'رقم الجوال') }}</label><input type="tel" name="phone" value="{{ $val('phone') }}" placeholder="05X XXX XXXX" autocomplete="tel" required></div>
   <div class="field"><label>{{ $t('Email', 'البريد الإلكتروني') }}</label><input type="email" name="email" value="{{ $val('email') }}" placeholder="name@email.com" autocomplete="email" required></div>
-  <div class="field"><label>{{ $t('Preferred timing', 'التوقيت المفضل') }}</label><select name="timing">
+  <div class="field"><label>{{ $t('Preferred timing', 'التوقيت المفضل') }}</label><select name="timing" aria-label="{{ $t('Preferred timing', 'التوقيت المفضل') }}">
     @foreach (['Morning or evening' => 'صباحي أو مسائي', 'Morning' => 'صباحي', 'Evening' => 'مسائي'] as $en => $arText)<option value="{{ $en }}" @selected($val('timing') === $en)>{{ $t($en, $arText) }}</option>@endforeach
   </select></div>
   @endif
-  <div @class(['field', 'full' => $type === 'contact'])><label>{{ $t('Course of interest', 'الدورة المطلوبة') }}</label><select name="course">
+  <div @class(['field', 'full' => $type === 'contact'])><label>{{ $t('Course of interest', 'الدورة المطلوبة') }}</label><select name="course" aria-label="{{ $t('Course of interest', 'الدورة المطلوبة') }}">
     <option value="">{{ $t('Not sure yet — please advise', 'لم أحدد بعد — أرجو النصيحة') }}</option>
     @foreach ($courses as $course)<option value="{{ $course['en'] }}" @selected($chosen === $course['en'])>{{ Catalog::title($course, $ar) }}</option>@endforeach
   </select></div>
   @if ($type === 'proposal')
-  <div class="field"><label>{{ $t('Team size', 'حجم الفريق') }}</label><select name="team_size">
+  <div class="field"><label>{{ $t('Team size', 'حجم الفريق') }}</label><select name="team_size" aria-label="{{ $t('Team size', 'حجم الفريق') }}">
     <option value="">{{ $t('Select a range', 'اختر النطاق') }}</option>
     @foreach (['2–5', '6–15', '16–30', '30+'] as $size)<option value="{{ $size }}" @selected($val('team_size') === $size)>{{ $size === '30+' && $ar ? 'أكثر من 30' : $size }}</option>@endforeach
   </select></div>

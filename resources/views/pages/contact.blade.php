@@ -38,6 +38,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 <div class="crumbs"><div class="container"><a href="{{ route('home') }}">Home</a><span>/</span><b style="color:var(--navy)">Contact</b></div></div>
 <section class="course-hero"><div class="container" style="grid-template-columns:1fr">
@@ -70,7 +71,8 @@
 <section class="closing"><div class="container">
   <div><div class="h2">Prefer to just call?</div><p>An advisor answers Monday to Friday during office hours.</p></div>
   <div class="actions"><a class="btn btn-navy" href="tel:+97126771117">Call 02 677 1117</a></div>
-</div></section><footer class="site">
+</div></section></main>
+<footer class="site">
   <div class="container">
     <div class="foot-grid">
       <div>

@@ -44,6 +44,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 <!-- ================= HOMEPAGE ================= -->
 @use('App\Support\Catalog')
@@ -90,7 +91,7 @@
       </dl>
     </div>
     <div class="nx-collage" data-parallax>
-      <figure class="nx-shot nx-shot-a"><img src="{{ url('uploads/2026/10/trainer-presenting-to-professionals-abu-dhabi-zymcwu.jpg') }}" alt="Trainer presenting to professionals in a CompuBase classroom overlooking Abu Dhabi"></figure>
+      <figure class="nx-shot nx-shot-a"><img src="{{ url('uploads/2026/10/trainer-presenting-to-professionals-abu-dhabi-zymcwu.jpg') }}" fetchpriority="high" alt="Trainer presenting to professionals in a CompuBase classroom overlooking Abu Dhabi"></figure>
       <figure class="nx-shot nx-shot-b"><img src="{{ url('uploads/2026/10/emirati-trainees-it-computer-lab-r0o03n.jpg') }}" alt="Emirati trainees working at computers in a CompuBase IT lab"></figure>
       <figure class="nx-shot nx-shot-c"><img src="{{ url('uploads/2026/10/emirati-professionals-group-discussion-laptops-yh21uf.jpg') }}" alt="Emirati professionals in a small-group discussion with laptops"></figure>
       <div class="nx-float nx-float-1"><span class="nx-float-ico">☀</span><div><b>Morning or evening</b><small>Pick the group that fits work</small></div></div>
@@ -431,6 +432,7 @@
 </div><!-- /page-home -->
 
 <!-- 18 FOOTER -->
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

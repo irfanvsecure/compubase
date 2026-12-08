@@ -12,6 +12,7 @@
 @php($alt = route($ar ? 'blog' : 'blog-ar'))
 <div class="page active" id="pg-blog-post" @if ($ar) dir="rtl" lang="ar" @else lang="en" @endif>
 @include('partials.site-header')
+<main id="main">
 
 @unless ($post->isLive())
 <div class="draft-note" style="margin:0;text-align:center">{{ $ar ? 'معاينة: هذا المقال غير منشور.' : 'Preview: this article is not published.' }}</div>
@@ -50,6 +51,7 @@
   </div>
 </section>
 
+</main>
 @include('partials.site-footer')
 </div>
 @endsection

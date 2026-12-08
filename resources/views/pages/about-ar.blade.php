@@ -41,6 +41,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 
 <div class="crumbs"><div class="container"><a href="{{ route('home-ar') }}">الرئيسية</a><span>/</span><b style="color:var(--navy)">من نحن</b></div></div>
@@ -103,6 +104,7 @@
   <div class="actions"><a class="btn btn-navy" href="{{ route('courses-ar') }}">اكتشف دوراتنا &larr;</a></div>
 </div></section>
 <!-- FOOTER -->
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

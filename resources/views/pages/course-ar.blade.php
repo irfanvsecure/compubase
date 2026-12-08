@@ -60,6 +60,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 
 @include('partials.course-main', ['ar' => true])
@@ -82,6 +83,7 @@
   </div>
 </section>
 <!-- FOOTER -->
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

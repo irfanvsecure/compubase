@@ -17,6 +17,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/llms.txt', [SeoController::class, 'llms'])->name('llms');
+Route::get('/course-data.js', [SeoController::class, 'courseData'])->name('course-data');
 
 // Website forms: saved, then emailed to the enquiry_email setting.
 Route::post('/enquiry', [\App\Http\Controllers\EnquiryController::class, 'store'])->middleware('throttle:10,1')->name('enquiry');

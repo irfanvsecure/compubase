@@ -41,6 +41,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 
 <div class="crumbs"><div class="container"><a href="{{ route('home-ar') }}">الرئيسية</a><span>/</span><b style="color:var(--navy)">اتصل بنا</b></div></div>
@@ -80,6 +81,7 @@
   <div class="actions"><a class="btn btn-navy" href="tel:+97126771117">اتصل على 02 677 1117</a></div>
 </div></section>
 <!-- FOOTER -->
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

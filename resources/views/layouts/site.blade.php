@@ -80,9 +80,12 @@
 <link rel="icon" href="{{ asset('images/favicon.ico') }}" sizes="any">
 <link rel="icon" type="image/png" href="{{ asset('images/favicon-32.png') }}" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+{{-- Tajawal is served from this site (css/fonts.css, fonts/). The body and heading weights of
+     the page's language are fetched first, so text rarely has to swap fonts after it shows. --}}
+@php($fontSubset = View::getSection('lang') === 'ar' ? 'arabic' : 'latin')
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/tajawal-800-'.$fontSubset.'.woff2') }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/tajawal-400-'.$fontSubset.'.woff2') }}" crossorigin>
+<style>{!! str_replace('../fonts/', asset('fonts').'/', file_get_contents(base_path('css/fonts.css'))) !!}</style>
 <link rel="stylesheet" href="{{ asset('css/compubase.css') }}?v={{ filemtime(base_path('css/compubase.css')) }}">
 </head>
 <body data-page="@yield('page', 'home')">
@@ -94,7 +97,7 @@
 <script>
 window.INITIAL_PAGE = document.body.dataset.page || 'home';
 window.APP_BASE = @json(rtrim(url('/'), '/'));
-window.COURSE_DATA = @json(in_array(View::getSection('page'), ['home', 'home-ar']) ? App\Support\Catalog::forScript(View::getSection('page') === 'home-ar') : []);
+window.COURSE_DATA = [];
 // Lock horizontal page drag on RTL/LTR (partner strip / tables must not pan the document).
 // Do not call window.scrollTo here — it cancels smooth vertical scrolls (back-to-top).
 (function () {
@@ -108,6 +111,10 @@ window.COURSE_DATA = @json(in_array(View::getSection('page'), ['home', 'home-ar'
   addEventListener('resize', lock);
 })();
 </script>
+@if (in_array(View::getSection('page'), ['home', 'home-ar']))
+{{-- The course list is a separate, long-cached file instead of ~250 KB inside every home page. --}}
+<script src="{{ App\Http\Controllers\SeoController::courseDataUrl(View::getSection('page') === 'home-ar') }}"></script>
+@endif
 <script src="{{ asset('js/compubase.js') }}?v={{ filemtime(base_path('js/compubase.js')) }}"></script>
 </body>
 </html>

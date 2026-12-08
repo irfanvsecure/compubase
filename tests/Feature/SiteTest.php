@@ -127,6 +127,20 @@ class SiteTest extends TestCase
             ->assertDontSee(url('/course/certified-information-security-manager-cism-isaca-it-governance'));
     }
 
+    public function test_the_home_page_loads_the_course_list_from_a_cached_script(): void
+    {
+        $html = $this->get('/')->assertOk()->assertSee('window.COURSE_DATA = [];', false)->getContent();
+        $this->assertLessThan(400_000, strlen($html));
+        $this->assertSame(1, preg_match('#src="([^"]*course-data\.js[^"]*)"#', $html, $m));
+
+        $this->get(html_entity_decode($m[1]))->assertOk()
+            ->assertHeader('Content-Type', 'application/javascript; charset=UTF-8')
+            ->assertHeader('Cache-Control', 'immutable, max-age=31536000, public')
+            ->assertSee('window.COURSE_DATA=[', false)
+            ->assertSee('Emotional Intelligence');
+        $this->get('/course-data.js?lang=ar&v=old')->assertHeader('Cache-Control', 'max-age=300, public');
+    }
+
     public function test_main_pages_have_their_own_descriptions(): void
     {
         $descriptions = collect(['/about', '/contact', '/courses', '/schedule', '/corporate', '/ar/about', '/ar/contact', '/ar/courses', '/ar/schedule', '/ar/corporate'])

@@ -38,6 +38,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 <div class="crumbs"><div class="container"><a href="{{ route('home') }}">Home</a><span>/</span><b style="color:var(--navy)">About us</b></div></div>
 <section class="course-hero"><div class="container">
@@ -93,6 +94,7 @@
   <div><div class="h2">Invest in Skills. Unlock Opportunities.</div><p>Your next career milestone begins with the right knowledge, practical skills, and the confidence to move forward.</p></div>
   <div class="actions"><a class="btn btn-navy" href="{{ route('courses') }}">Discover Our Courses &rarr;</a></div>
 </div></section>
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

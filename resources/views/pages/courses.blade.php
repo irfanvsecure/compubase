@@ -38,6 +38,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 <div class="crumbs"><div class="container"><a href="{{ route('home') }}">Home</a><span>/</span><b style="color:var(--navy)">All courses</b></div></div>
 <section class="course-hero"><div class="container" style="grid-template-columns:1fr">
@@ -64,7 +65,8 @@
 <section class="closing"><div class="container">
   <div><div class="h2">Registration is now open.</div><p>Morning and evening classes are available.</p></div>
   <div class="actions"><a class="btn btn-navy" href="{{ route('contact') }}">Register now</a><a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp</a></div>
-</div></section><footer class="site">
+</div></section></main>
+<footer class="site">
   <div class="container">
     <div class="foot-grid">
       <div>

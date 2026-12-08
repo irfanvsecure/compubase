@@ -41,6 +41,7 @@
     </div>
   </div>
 </header>
+<main id="main">
 
 
 <div class="crumbs"><div class="container"><a href="{{ route('home-ar') }}">الرئيسية</a><span>/</span><b style="color:var(--navy)">التدريب المؤسسي</b></div></div>
@@ -80,6 +81,7 @@
   <div class="actions"><a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')راسلنا على واتساب</a></div>
 </div></section>
 <!-- FOOTER -->
+</main>
 <footer class="site">
   <div class="container">
     <div class="foot-grid">

@@ -9,6 +9,7 @@
 @php($alt = route($ar ? 'blog' : 'blog-ar'))
 <div class="page active" id="pg-blog" @if ($ar) dir="rtl" lang="ar" @else lang="en" @endif>
 @include('partials.site-header')
+<main id="main">
 
 <div class="crumbs"><div class="container"><a href="{{ route($ar ? 'home-ar' : 'home') }}">{{ $ar ? 'الرئيسية' : 'Home' }}</a><span>/</span><b style="color:var(--navy)">{{ $ar ? 'المدونة' : 'Blog' }}</b></div></div>
 
@@ -35,6 +36,7 @@
   @endif
 </div></section>
 
+</main>
 @include('partials.site-footer')
 </div>
 @endsection

@@ -71,6 +71,7 @@ class Images
         $path = 'uploads/'.now()->format('Y/m').'/'.Str::limit($stem, 60, '').'-'.Str::lower(Str::random(6)).'.'.self::TYPES[$mime];
         File::ensureDirectoryExists(dirname(base_path($path)));
         File::put(base_path($path), $bytes);
+        self::webp(base_path($path));
 
         return Media::create([
             'path' => $path,
@@ -80,6 +81,50 @@ class Images
             'width' => $size[0],
             'height' => $size[1],
         ]);
+    }
+
+    /**
+     * Make a WebP copy of a JPEG or PNG next to it ("photo.jpg" → "photo.jpg.webp"), no wider
+     * than the site ever shows it. .htaccess hands the copy to browsers that accept WebP;
+     * a copy that would not be smaller is not kept. Returns whether a copy exists afterwards.
+     */
+    public static function webp(string $file, bool $force = false): bool
+    {
+        $target = $file.'.webp';
+        if (! preg_match('/\.(jpe?g|png)$/i', $file) || ! is_file($file)) {
+            return false;
+        }
+        if (! $force && is_file($target) && filemtime($target) >= filemtime($file)) {
+            return true;
+        }
+        $image = @imagecreatefromstring((string) file_get_contents($file));
+        if ($image === false) {
+            return false;
+        }
+        imagepalettetotruecolor($image);
+        imagealphablending($image, false);
+        imagesavealpha($image, true);
+
+        // Logos and partner marks show at most ~150px wide, photos at most ~400px (cards and
+        // course pages): about twice that covers sharp phone screens.
+        $max = preg_match('#(^|/)(images/partners/|images/logo)#', str_replace('\\', '/', $file)) ? 360 : 800;
+        if (imagesx($image) > $max) {
+            $scaled = imagescale($image, $max, -1, IMG_BICUBIC);
+            imagedestroy($image);
+            $image = $scaled;
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+        }
+
+        $ok = imagewebp($image, $target, 80);
+        imagedestroy($image);
+        if ($ok && filesize($target) >= filesize($file)) {
+            @unlink($target);
+
+            return false;
+        }
+
+        return $ok;
     }
 
     /** Where the site uses an image: "course:{slug}", "post:{id}", "seo:{path}". */
@@ -115,11 +160,14 @@ class Images
         $media->restore();
     }
 
+    /** Move an image file together with its WebP copy. */
     private static function move(string $from, string $to): void
     {
-        if (is_file($from)) {
-            File::ensureDirectoryExists(dirname($to));
-            File::move($from, $to);
+        foreach (['', '.webp'] as $suffix) {
+            if (is_file($from.$suffix)) {
+                File::ensureDirectoryExists(dirname($to.$suffix));
+                File::move($from.$suffix, $to.$suffix);
+            }
         }
     }
 

@@ -70,6 +70,7 @@
 @section('content')
 <div class="page active" id="pg-category" @if ($ar) dir="rtl" lang="ar" @else lang="en" @endif>
 @include('partials.site-header')
+<main id="main">
 
 <div class="crumbs"><div class="container"><a href="{{ route($ar ? 'home-ar' : 'home') }}">{{ $t('Home', 'الرئيسية') }}</a><span>/</span><a href="{{ route($ar ? 'categories-ar' : 'categories') }}">{{ $t('Categories', 'الفئات') }}</a><span>/</span><b style="color:var(--navy)">{{ $name }}</b></div></div>
 
@@ -325,6 +326,7 @@
 <script src="{{ asset('js/home.min.js') }}?v={{ filemtime(base_path('js/home.min.js')) }}" defer></script>
 </div><!-- /nx -->
 
+</main>
 @include('partials.site-footer')
 </div>
 @endsection
