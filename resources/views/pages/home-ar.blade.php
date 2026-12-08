@@ -322,7 +322,7 @@
         <span class="nx-kicker">الدفعات القادمة</span>
         <div class="h2 nx-h2">جميع مواعيد البدء في جدول واحد.</div>
       </div>
-      <a class="btn btn-outline" href="{{ route('home-ar', ['go' => 'calendar']) }}" data-scroll="calendar">⤓ تحميل تقويم الدورات</a>
+      <a class="btn btn-outline" href="#calendar" data-scroll="calendar">⤓ تحميل تقويم الدورات</a>
     </div>
     <div class="table-wrap">
       <table class="sched">

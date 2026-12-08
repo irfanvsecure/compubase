@@ -2,6 +2,7 @@
 
 @section('page', 'contact')
 @section('title', 'Contact Us — CompuBase Training Center, Abu Dhabi')
+@section('description', 'Contact CompuBase Training Center in Abu Dhabi. Call 02 677 1117 or send the form to register for a course or ask about dates, fees and corporate training.')
 
 @section('content')
 <div class="page active" id="pg-contact" lang="en">

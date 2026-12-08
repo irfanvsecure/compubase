@@ -16,7 +16,10 @@
 @endphp
 
 @section('page', 'course-ar')
-@section('title', $title.' — مركز كمبيوبيس للتدريب، أبوظبي')
+@section('title', $title.' — '.(Catalog::titleTwin($course, true) ? $course['catAr'] : 'مركز كمبيوبيس للتدريب، أبوظبي'))
+@if ($duplicateOf = Catalog::duplicateOf($course))
+@section('canonical', Catalog::url($duplicateOf, true))
+@endif
 @section('lang', 'ar')
 @section('description', $title.'، دورة مدتها '.$duration.' ضمن '.$course['catAr'].' في مركز كمبيوبيس للتدريب، أبوظبي.')
 @section('og_image', $photo ?? '')

@@ -39,7 +39,11 @@ class SiteTest extends TestCase
 
     public function test_seo_overrides_replace_the_page_defaults(): void
     {
-        $this->get('/about')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+        // By default only search engines get noindex; SEO audit tools may crawl.
+        $this->get('/about')
+            ->assertSee('<meta name="robots" content="index, follow">', false)
+            ->assertSee('<meta name="googlebot" content="noindex, nofollow">', false)
+            ->assertSee('<meta name="bingbot" content="noindex, nofollow">', false);
 
         SeoMeta::create(['path' => '/about', 'title' => 'About CompuBase & Team', 'description' => 'Custom description', 'robots' => 'noindex, follow']);
         $this->get('/about')
@@ -105,6 +109,29 @@ class SiteTest extends TestCase
     {
         $this->get('/course/accounting-and-finance-policies-and-procedures')
             ->assertSee('<title>Accounting and Finance Policies and Procedures — CompuBase</title>', false);
+        // Over 75 even with the short brand: the name is cut at a word, the brand stays.
+        $this->get('/course/contract-administration-understanding-and-implementing-contractual-obligations')
+            ->assertSee('<title>Contract Administration: Understanding and Implementing… — CompuBase</title>', false);
+    }
+
+    public function test_a_course_entered_twice_points_search_engines_at_the_first(): void
+    {
+        $this->get('/course/certified-information-security-manager-cism-isaca-it-governance')
+            ->assertSee('<link rel="canonical" href="'.url('/course/certified-information-security-manager-cism-isaca').'">', false)
+            ->assertSee('— IT Governance</title>', false)
+            ->assertDontSee('hreflang=', false);
+        $this->get('/course/certified-information-security-manager-cism-isaca')
+            ->assertSee('<link rel="canonical" href="'.url('/course/certified-information-security-manager-cism-isaca').'">', false);
+        $this->get('/sitemap.xml')
+            ->assertSee(url('/course/certified-information-security-manager-cism-isaca').'<', false)
+            ->assertDontSee(url('/course/certified-information-security-manager-cism-isaca-it-governance'));
+    }
+
+    public function test_main_pages_have_their_own_descriptions(): void
+    {
+        $descriptions = collect(['/about', '/contact', '/courses', '/schedule', '/corporate', '/ar/about', '/ar/contact', '/ar/courses', '/ar/schedule', '/ar/corporate'])
+            ->map(fn ($path) => preg_match('/<meta name="description" content="([^"]*)"/', $this->get($path)->getContent(), $m) ? $m[1] : '');
+        $this->assertCount(10, $descriptions->filter()->unique());
     }
 
     public function test_old_wordpress_addresses_move_to_their_new_pages(): void

@@ -2,6 +2,7 @@
 
 @section('page', 'courses')
 @section('title', 'All Courses — CompuBase Training Center, Abu Dhabi')
+@section('description', 'Browse more than 500 training courses at CompuBase, Abu Dhabi: management, HR, finance, project management, IT, cyber security, AI and languages.')
 
 @section('content')
 <div class="page active" id="pg-courses" lang="en">

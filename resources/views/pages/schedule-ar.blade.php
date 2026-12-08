@@ -3,7 +3,7 @@
 @section('page', 'schedule-ar')
 @section('title', 'جدول الدورات — مركز كمبيوبيس للتدريب، أبوظبي')
 @section('lang', 'ar')
-@section('description', 'مركز كمبيوبيس للتدريب في أبوظبي. دورات الشهادات المهنية والأمن السيبراني واللغات.')
+@section('description', 'مواعيد الدورات القادمة في مركز كمبيوبيس للتدريب بأبوظبي. حصص صباحية ومسائية من الاثنين إلى الجمعة. اختر الموعد المناسب وسجّل الآن.')
 
 @section('content')
 <div class="page active" id="pg-schedule-ar" dir="rtl" lang="ar">

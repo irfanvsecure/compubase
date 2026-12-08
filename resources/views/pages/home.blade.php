@@ -321,7 +321,7 @@
         <span class="nx-kicker">Upcoming intakes</span>
         <div class="h2 nx-h2">Every start date, in one table.</div>
       </div>
-      <a class="btn btn-outline" href="{{ route('home', ['go' => 'calendar']) }}" data-scroll="calendar">⤓ Download the course calendar</a>
+      <a class="btn btn-outline" href="#calendar" data-scroll="calendar">⤓ Download the course calendar</a>
     </div>
     <div class="table-wrap">
       <table class="sched">

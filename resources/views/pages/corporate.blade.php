@@ -2,6 +2,7 @@
 
 @section('page', 'corporate')
 @section('title', 'Corporate Training — CompuBase Training Center, Abu Dhabi')
+@section('description', 'Corporate training from CompuBase in Abu Dhabi: courses for your team, planned around your goals and run at our center or at your offices.')
 
 @section('content')
 <div class="page active" id="pg-corporate" lang="en">

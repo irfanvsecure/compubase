@@ -12,19 +12,37 @@
     $seo = App\Support\Seo::current();
     $section = fn (string $name, string $default = '') => html_entity_decode(trim(View::yieldContent($name, $default)), ENT_QUOTES | ENT_HTML5);
     $metaTitle = $seo?->title ?: $section('title', 'CompuBase Training Center — Professional Training Courses in Abu Dhabi');
-    // Search engines cut titles over about 70 characters: shorten the brand suffix of a
-    // long page title, then drop it. Titles saved as SEO overrides are used as written.
+    // Search engines cut titles over about 70 characters. A long "Name — suffix" title gets the
+    // short brand; if it is still over 75, the name is cut at a word with "…". The suffix stays,
+    // so the title never just repeats the page's H1. SEO override titles are used as written.
     if (! $seo?->title && mb_strlen($metaTitle) > 70) {
         $metaTitle = preg_replace(['/ — CompuBase Training Center(, Abu Dhabi)?$/u', '/ — مركز كمبيوبيس للتدريب(، أبوظبي)?$/u'], [' — CompuBase', ' — كمبيوبيس'], $metaTitle);
-        if (mb_strlen($metaTitle) > 70) {
-            $metaTitle = preg_replace('/ — (CompuBase|كمبيوبيس)$/u', '', $metaTitle);
+        if (mb_strlen($metaTitle) > 75 && ($cut = mb_strrpos($metaTitle, ' — ')) !== false) {
+            $tail = mb_substr($metaTitle, $cut);
+            $name = mb_substr($metaTitle, 0, max(20, 75 - mb_strlen($tail) - 1));
+            $name = rtrim(preg_replace('/\s+\S*$/u', '', $name), " \t-–—:,;(+&");
+            $metaTitle = $name.'…'.$tail;
         }
     }
     $metaDescription = $seo?->description ?: $section('description', 'CompuBase Training Center in Abu Dhabi. Professional certification, IT, and language courses.');
     $metaImage = $seo?->og_image ?: $section('og_image') ?: asset('images/logo.png');
     $analyticsId = App\Support\Settings::get('google_analytics_id');
 @endphp
-<meta name="robots" content="{{ $seo?->robots ?: ($section('robots') ?: App\Support\Settings::get('robots')) }}">
+@php
+    $pageRobots = $seo?->robots ?: $section('robots');
+    $siteRobots = App\Support\Settings::get('robots');
+    // While the whole site is kept out of search engines, only the search engines get the
+    // noindex (through their own tags), so SEO audit tools can still crawl the site.
+    $crawlOnly = ! $pageRobots && preg_match('/noindex|nofollow|none/', $siteRobots);
+@endphp
+@if ($crawlOnly)
+<meta name="robots" content="index, follow">
+@foreach (['googlebot', 'bingbot', 'yandex', 'baiduspider', 'applebot'] as $bot)
+<meta name="{{ $bot }}" content="{{ $siteRobots }}">
+@endforeach
+@else
+<meta name="robots" content="{{ $pageRobots ?: $siteRobots }}">
+@endif
 <title>{{ $metaTitle }}</title>
 <meta name="description" content="{{ $metaDescription }}">
 @if ($seo?->keywords)<meta name="keywords" content="{{ $seo->keywords }}">@endif
@@ -35,12 +53,13 @@
     // plain page, and hreflang belongs on the canonical page only.
     $hreflangPath = trim(request()->path(), '/');
     $hreflangPath = $hreflangPath === 'ar' ? '' : (Str::startsWith($hreflangPath, 'ar/') ? substr($hreflangPath, 3) : $hreflangPath);
-    $hreflangOn = ! request()->routeIs('blog.post', 'blog-ar.post', 'blog.preview') && request()->getQueryString() === null;
+    $pageCanonical = $seo?->canonical ?: $section('canonical');
+    $hreflangOn = ! request()->routeIs('blog.post', 'blog-ar.post', 'blog.preview') && request()->getQueryString() === null && ! $pageCanonical;
     $hreflangEn = rtrim(url('/'), '/').($hreflangPath === '' ? '/' : '/'.$hreflangPath);
     $hreflangAr = rtrim(url('/'), '/').'/ar'.($hreflangPath === '' ? '' : '/'.$hreflangPath);
     $hreflangSelf = request()->is('ar', 'ar/*') ? $hreflangAr : $hreflangEn;
 @endphp
-<link rel="canonical" href="{{ $seo?->canonical ?: $hreflangSelf }}">
+<link rel="canonical" href="{{ $pageCanonical ?: $hreflangSelf }}">
 @if ($hreflangOn)
 <link rel="alternate" hreflang="en" href="{{ $hreflangEn }}">
 <link rel="alternate" hreflang="ar" href="{{ $hreflangAr }}">

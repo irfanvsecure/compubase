@@ -16,7 +16,11 @@
 @endphp
 
 @section('page', 'course')
-@section('title', $title.' — CompuBase Training Center, Abu Dhabi')
+{{-- A course entered in two categories: the repeat names its category instead of the brand, and points search engines at the first one. --}}
+@section('title', $title.' — '.(Catalog::titleTwin($course) ? $course['catEn'] : 'CompuBase Training Center, Abu Dhabi'))
+@if ($duplicateOf = Catalog::duplicateOf($course))
+@section('canonical', Catalog::url($duplicateOf))
+@endif
 @section('description', $title.', a '.$duration.' course in '.$course['catEn'].' at CompuBase Training Center, Abu Dhabi.')
 @section('og_image', $photo ?? '')
 

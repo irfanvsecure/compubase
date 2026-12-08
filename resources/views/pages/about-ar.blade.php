@@ -3,7 +3,7 @@
 @section('page', 'about-ar')
 @section('title', 'من نحن — مركز كمبيوبيس للتدريب، أبوظبي')
 @section('lang', 'ar')
-@section('description', 'مركز كمبيوبيس للتدريب في أبوظبي. دورات الشهادات المهنية والأمن السيبراني واللغات.')
+@section('description', 'تعرّف على مركز كمبيوبيس للتدريب في أبوظبي: من نحن وكيف ندرّب، والدورات المهنية المعتمدة التي نقدمها للأفراد والمؤسسات.')
 
 @section('content')
 <div class="page active about-page" id="pg-about-ar" dir="rtl" lang="ar">

@@ -2,6 +2,7 @@
 
 @section('page', 'schedule')
 @section('title', 'Course Schedule — CompuBase Training Center, Abu Dhabi')
+@section('description', 'Upcoming course dates at CompuBase Training Center, Abu Dhabi. Morning and evening classes, Monday to Friday. Find a date and register online.')
 
 @section('content')
 <div class="page active" id="pg-schedule" lang="en">

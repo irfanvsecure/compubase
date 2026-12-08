@@ -3,7 +3,7 @@
 @section('page', 'contact-ar')
 @section('title', 'اتصل بنا — مركز كمبيوبيس للتدريب، أبوظبي')
 @section('lang', 'ar')
-@section('description', 'مركز كمبيوبيس للتدريب في أبوظبي. دورات الشهادات المهنية والأمن السيبراني واللغات.')
+@section('description', 'تواصل مع مركز كمبيوبيس للتدريب في أبوظبي. اتصل على 02 677 1117 أو أرسل النموذج للتسجيل في دورة أو للاستفسار عن المواعيد والرسوم والتدريب المؤسسي.')
 
 @section('content')
 <div class="page active" id="pg-contact-ar" dir="rtl" lang="ar">

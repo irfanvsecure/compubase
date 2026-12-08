@@ -30,11 +30,15 @@ class Catalog
 
     private static ?array $courses = null;
 
+    /** The first course with each title, per language: see titleTwin(). */
+    private static array $firstByTitle = [];
+
     /** Forget the loaded catalogue, so the next read sees the latest changes. */
     public static function flush(): void
     {
         self::$categories = null;
         self::$courses = null;
+        self::$firstByTitle = [];
     }
 
     /** Every category in catalogue order, each with its courses keyed by slug. */
@@ -81,6 +85,36 @@ class Catalog
         }
 
         return self::$courses;
+    }
+
+    /**
+     * The earlier course with the same title in this language, when $course repeats one:
+     * some courses are entered twice, once in each of two categories.
+     */
+    public static function titleTwin(array $course, bool $ar = false): ?array
+    {
+        $lang = $ar ? 'ar' : 'en';
+        $key = fn (array $c) => mb_strtolower(trim(preg_replace('/\s+/u', ' ', str_replace("\u{200F}", '', $c[$lang]))));
+        if (! isset(self::$firstByTitle[$lang])) {
+            self::$firstByTitle[$lang] = [];
+            foreach (self::courses() as $other) {
+                self::$firstByTitle[$lang][$key($other)] ??= $other;
+            }
+        }
+        $twin = self::$firstByTitle[$lang][$key($course)] ?? null;
+
+        return $twin && $twin['slug'] !== $course['slug'] ? $twin : null;
+    }
+
+    /**
+     * The course $course duplicates, when it repeats an earlier one (same title in English
+     * or Arabic, same length): its canonical address is that course's page.
+     */
+    public static function duplicateOf(array $course): ?array
+    {
+        $twin = self::titleTwin($course) ?? self::titleTwin($course, true);
+
+        return $twin && $twin['days'] === $course['days'] ? $twin : null;
     }
 
     public static function find(string $slug): ?array

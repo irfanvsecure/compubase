@@ -36,6 +36,12 @@ class SeoController extends Controller
     public function sitemap(): Response
     {
         $hidden = SeoMeta::where('robots', 'like', '%noindex%')->pluck('path')->flip();
+        // A course entered twice has its canonical on the first entry: only that one is listed.
+        foreach (Catalog::courses() as $course) {
+            if (Catalog::duplicateOf($course)) {
+                $hidden['/course/'.$course['slug']] = $hidden['/ar/course/'.$course['slug']] = true;
+            }
+        }
         $urls = array_filter(self::pages(), fn ($page) => ! isset($hidden[$page['path']]));
 
         return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml; charset=UTF-8');

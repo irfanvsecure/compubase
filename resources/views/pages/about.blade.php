@@ -2,6 +2,7 @@
 
 @section('page', 'about')
 @section('title', 'About Us — CompuBase Training Center, Abu Dhabi')
+@section('description', 'About CompuBase Training Center in Abu Dhabi: who we are, how we teach, and the accredited professional courses we run for people and organizations.')
 
 @section('content')
 <div class="page active about-page" id="pg-about" lang="en">
