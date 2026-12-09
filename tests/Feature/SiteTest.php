@@ -39,9 +39,14 @@ class SiteTest extends TestCase
 
     public function test_seo_overrides_replace_the_page_defaults(): void
     {
-        // By default only search engines get noindex; SEO audit tools may crawl.
+        // By default the site may be indexed.
         $this->get('/about')
             ->assertSee('<meta name="robots" content="index, follow">', false)
+            ->assertDontSee('name="googlebot"', false);
+
+        // While the site is noindex, only search engines get it; SEO audit tools may crawl.
+        Settings::set('robots', 'noindex, nofollow');
+        $this->get('/about')
             ->assertSee('<meta name="googlebot" content="noindex, nofollow">', false)
             ->assertSee('<meta name="bingbot" content="noindex, nofollow">', false);
 

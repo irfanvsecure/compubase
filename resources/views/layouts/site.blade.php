@@ -27,6 +27,7 @@
     $metaDescription = $seo?->description ?: $section('description', 'CompuBase Training Center in Abu Dhabi. Professional certification, IT, and language courses.');
     $metaImage = $seo?->og_image ?: $section('og_image') ?: asset('images/logo.png');
     $analyticsId = App\Support\Settings::get('google_analytics_id');
+    $tagManagerId = App\Support\Settings::get('google_tag_manager_id');
 @endphp
 @php
     $pageRobots = $seo?->robots ?: $section('robots');
@@ -73,6 +74,9 @@
 <meta property="og:image" content="{{ Str::startsWith($metaImage, ['http://', 'https://']) ? $metaImage : asset($metaImage) }}">
 <meta name="twitter:card" content="summary_large_image">
 @if ($verification = App\Support\Settings::get('google_site_verification'))<meta name="google-site-verification" content="{{ $verification }}">@endif
+@if ($tagManagerId)
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($tagManagerId));</script>
+@endif
 @if ($analyticsId)
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $analyticsId }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',@json($analyticsId));</script>
@@ -89,6 +93,7 @@
 <link rel="stylesheet" href="{{ asset('css/compubase.css') }}?v={{ filemtime(base_path('css/compubase.css')) }}">
 </head>
 <body data-page="@yield('page', 'home')">
+@if ($tagManagerId)<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $tagManagerId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif
 @yield('content')
 <button type="button" class="to-top" id="toTop" aria-label="{{ View::getSection('lang') === 'ar' ? 'العودة إلى الأعلى' : 'Back to top' }}" hidden>
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 5.5 5.5 12H10v6.5h4V12h4.5L12 5.5Z"/></svg>
