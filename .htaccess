@@ -5,6 +5,12 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # /index.php and /index.php/about show the same pages as / and /about: send them there.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s[^\s?]*/index\.php(/|\s|\?) [NC]
+    RewriteCond %{REQUEST_URI} ^(.*?/)index\.php(?:/(.*))?$ [NC]
+    RewriteRule ^index\.php(/|$) %1%2 [R=301,L,NE]
+
     # Browsers that accept WebP get the smaller WebP copy of a JPEG or PNG when one exists
     # ("photo.jpg.webp", made by php artisan images:webp and on upload).
     RewriteCond %{HTTP_ACCEPT} image/webp

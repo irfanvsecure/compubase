@@ -5,9 +5,14 @@
 
     RewriteEngine On
 
-    # Keep /public out of the address bar.
-    RewriteCond %{THE_REQUEST} \s/+compubase/public/([^\s?]*) [NC]
-    RewriteRule ^ /compubase/%1 [R=301,L,NE]
+    # Keep /public (and /public/index.php) out of the address bar: a visitor who types
+    # /public/about is sent to /about. THE_REQUEST is what the browser asked for, so the
+    # root .htaccess sending pages here inside the server is not redirected. Works both in
+    # /compubase on XAMPP and at the domain root.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s[^\s?]*/public(/|\s|\?) [NC]
+    RewriteCond %{REQUEST_URI} ^(.*?/)public(?:/index\.php)?(?:/(.*))?$ [NC]
+    RewriteRule ^ %1%2 [R=301,L,NE]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
