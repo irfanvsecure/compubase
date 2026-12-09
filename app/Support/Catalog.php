@@ -351,6 +351,22 @@ class Catalog
     }
 
     /** The catalogue as the home page script needs it. */
+    /** The home course finder list: title, search text, link, category, category slugs and length. */
+    public static function forFinder(bool $ar = false): array
+    {
+        return collect(self::courses())
+            ->sortBy(fn ($c) => self::title($c, $ar), SORT_NATURAL | SORT_FLAG_CASE)
+            ->map(fn ($c) => [
+                't' => self::title($c, $ar),
+                's' => mb_strtolower($c['en'].' '.$c['ar']),
+                'u' => self::url($c, $ar),
+                'c' => self::category($c, $ar),
+                'k' => $c['cats'],
+                'd' => $c['days'],
+                'l' => self::duration($c['days'], $ar),
+            ])->values()->all();
+    }
+
     public static function forScript(bool $ar = false): array
     {
         return array_map(fn ($c) => [

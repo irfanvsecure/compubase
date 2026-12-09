@@ -1,19 +1,9 @@
-{{-- Home page course finder: search by name (with suggestions), narrow by category and duration, then open the course or the matching list on All Courses. $ar: Arabic. --}}
+{{-- Home page course finder (its course list is window.FINDER_DATA, from /course-data.js): search by name (with suggestions), narrow by category and duration, then open the course or the matching list on All Courses. $ar: Arabic. --}}
 @use('App\Support\Catalog')
 @php
     $ar = $ar ?? false;
     $categories = Catalog::categories();
-    $data = collect(Catalog::courses())
-        ->sortBy(fn ($c) => Catalog::title($c, $ar), SORT_NATURAL | SORT_FLAG_CASE)
-        ->map(fn ($c) => [
-            't' => Catalog::title($c, $ar),
-            's' => mb_strtolower($c['en'].' '.$c['ar']),
-            'u' => Catalog::url($c, $ar),
-            'c' => Catalog::category($c, $ar),
-            'k' => $c['cats'],
-            'd' => $c['days'],
-            'l' => Catalog::duration($c['days'], $ar),
-        ])->values();
+    $count = count(Catalog::courses());
     $popular = ['project-management', 'leadership-and-management', 'cyber-security', 'generative-ai', 'human-resources-management', 'accounting-and-finance'];
     $id = $ar ? 'Ar' : '';
 @endphp
@@ -48,10 +38,9 @@
         <option value="week">{{ $ar ? '4 – 5 أيام' : '4 – 5 days' }}</option>
         <option value="long">{{ $ar ? 'أكثر من أسبوع' : 'More than a week' }}</option>
       </select></div>
-    <button class="btn btn-navy" type="submit">{{ $ar ? 'عرض '.count($data).' دورة ←' : 'Show '.count($data).' courses →' }}</button>
-    <script type="application/json" class="finder-data">@json($data)</script>
+    <button class="btn btn-navy" type="submit">{{ $ar ? 'عرض '.$count.' دورة ←' : 'Show '.$count.' courses →' }}</button>
   </form>
   <div class="finder-popular"><span>{{ $ar ? 'الأكثر طلباً:' : 'Popular:' }}</span>
-    @foreach ($popular as $slug)@isset($categories[$slug])<a href="{{ route($ar ? 'courses-ar' : 'courses', ['category' => $slug]) }}">{{ $ar ? $categories[$slug]['ar'] : $categories[$slug]['en'] }}</a>@endisset @endforeach
+    @foreach ($popular as $slug)@isset($categories[$slug])<a href="{{ route($ar ? 'category-ar' : 'category', $slug) }}">{{ $ar ? $categories[$slug]['ar'] : $categories[$slug]['en'] }}</a>@endisset @endforeach
   </div>
 </div>

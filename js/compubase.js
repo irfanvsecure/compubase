@@ -124,7 +124,7 @@ function fitsDays(d,v){return !v||(v==='short'?d<=3:v==='week'?d>3&&d<=5:d>5)}
 
 /* ---------------- Course finder (home): type to get suggestions, filters narrow the count, Search opens the course or the list ---------------- */
 document.querySelectorAll('.finder-form').forEach(form=>{
-  const data=JSON.parse(form.querySelector('.finder-data').textContent).map(c=>({...c,s:searchNorm(c.s)}));
+  const data=(window.FINDER_DATA||[]).map(c=>({...c,s:searchNorm(c.s)}));
   const q=form.querySelector('[name=q]'), cat=form.querySelector('[name=category]'), days=form.querySelector('[name=days]');
   const list=form.querySelector('.finder-suggest'), btn=form.querySelector('button[type=submit]');
   let matches=data, active=-1;

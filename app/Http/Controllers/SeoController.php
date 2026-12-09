@@ -47,10 +47,12 @@ class SeoController extends Controller
         return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
-    /** The course list the home page's search and cards use, kept out of the page's HTML. */
+    /** The course lists the home page's cards and course finder use, kept out of the page's HTML. */
     public static function courseDataScript(bool $ar): string
     {
-        return 'window.COURSE_DATA='.json_encode(Catalog::forScript($ar), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG).';';
+        $json = fn (array $data) => json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+
+        return 'window.COURSE_DATA='.$json(Catalog::forScript($ar)).';window.FINDER_DATA='.$json(Catalog::forFinder($ar)).';';
     }
 
     /** Address of the course list script; ?v changes with the list, so browsers may keep it a year. */
