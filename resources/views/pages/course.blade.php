@@ -21,7 +21,8 @@
 @if ($duplicateOf = Catalog::duplicateOf($course))
 @section('canonical', Catalog::url($duplicateOf))
 @endif
-@section('description', $title.', a '.$duration.' course in '.$course['catEn'].' at CompuBase Training Center, Abu Dhabi.')
+@php($lengthWord = preg_replace('/^(\d+) (day|month)s?$/', '$1-$2', $duration))
+@section('description', $title.(preg_match('/^(8|11|18)\b|^8\d/', $lengthWord) ? ', an ' : ', a ').$lengthWord.' course in '.$course['catEn'].' at CompuBase Training Center, Abu Dhabi.')
 @section('og_image', $photo ?? '')
 
 @section('content')
