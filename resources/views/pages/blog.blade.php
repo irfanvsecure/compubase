@@ -3,6 +3,8 @@
 @section('page', $ar ? 'blog-ar' : 'blog')
 @section('title', $ar ? 'المدونة — مركز كمبيوبيس للتدريب، أبوظبي' : 'Blog — CompuBase Training Center, Abu Dhabi')
 @if ($ar)@section('lang', 'ar')@endif
+{{-- No articles yet in this language: nothing for search engines to list. --}}
+@if (! App\Models\Post::hasPublished($ar ? 'ar' : 'en'))@section('robots', 'noindex, follow')@endif
 @section('description', $ar ? 'مقالات ونصائح في التدريب المهني والقيادة وتقنية المعلومات من مركز كمبيوبيس للتدريب في أبوظبي.' : 'Articles and advice on professional training, leadership and IT from CompuBase Training Center in Abu Dhabi.')
 
 @section('content')

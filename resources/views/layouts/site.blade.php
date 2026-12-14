@@ -75,7 +75,9 @@
 <meta name="twitter:card" content="summary_large_image">
 @if ($verification = App\Support\Settings::get('google_site_verification'))<meta name="google-site-verification" content="{{ $verification }}">@endif
 @if ($tagManagerId)
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($tagManagerId));</script>
+{{-- Tag Manager loads on the first scroll, touch, click or key press, or 7 seconds after the page has
+     loaded, so its 180 KB do not compete with the page itself (PageSpeed: LCP and Total Blocking Time). --}}
+<script>(function(w,d,i){w.dataLayer=w.dataLayer||[];var done=0,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];function go(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go)});w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)}ev.forEach(function(e){w.addEventListener(e,go,{passive:true})});w.addEventListener('load',function(){setTimeout(go,7000)})})(window,document,@json($tagManagerId));</script>
 @endif
 @if ($analyticsId)
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $analyticsId }}"></script>
@@ -89,8 +91,11 @@
 @php($fontSubset = View::getSection('lang') === 'ar' ? 'arabic' : 'latin')
 <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/tajawal-800-'.$fontSubset.'.woff2') }}" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/tajawal-400-'.$fontSubset.'.woff2') }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/tajawal-700-'.$fontSubset.'.woff2') }}" crossorigin>
 <style>{!! str_replace('../fonts/', asset('fonts').'/', file_get_contents(base_path('css/fonts.css'))) !!}</style>
 <link rel="stylesheet" href="{{ asset('css/compubase.css') }}?v={{ filemtime(base_path('css/compubase.css')) }}">
+{{-- Page stylesheets (@push('head')), so the browser finds them before it starts drawing. --}}
+@stack('head')
 </head>
 <body data-page="@yield('page', 'home')">
 @if ($tagManagerId)<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $tagManagerId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif

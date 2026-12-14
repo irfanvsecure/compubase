@@ -74,7 +74,9 @@
 
 <div class="crumbs"><div class="container"><a href="{{ route($ar ? 'home-ar' : 'home') }}">{{ $t('Home', 'الرئيسية') }}</a><span>/</span><a href="{{ route($ar ? 'categories-ar' : 'categories') }}">{{ $t('Categories', 'الفئات') }}</a><span>/</span><b style="color:var(--navy)">{{ $name }}</b></div></div>
 
+@push('head')
 <link rel="stylesheet" href="{{ asset('css/home.css') }}?v={{ filemtime(base_path('css/home.css')) }}">
+@endpush
 <link rel="stylesheet" href="{{ asset('css/category.css') }}?v={{ filemtime(base_path('css/category.css')) }}">
 <div class="nx-progress" aria-hidden="true"><span></span></div>
 <div class="nx cx">

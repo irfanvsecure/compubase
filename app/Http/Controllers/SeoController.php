@@ -43,6 +43,12 @@ class SeoController extends Controller
                 $hidden['/course/'.$course['slug']] = $hidden['/ar/course/'.$course['slug']] = true;
             }
         }
+        // An empty blog is noindex (pages/blog.blade.php), so it is not listed either.
+        foreach (['en' => '/blog', 'ar' => '/ar/blog'] as $locale => $path) {
+            if (! Post::hasPublished($locale)) {
+                $hidden[$path] = true;
+            }
+        }
 
         return array_values(array_filter(self::pages(), fn ($page) => ! isset($hidden[$page['path']])));
     }
@@ -110,7 +116,7 @@ class SeoController extends Controller
             '',
             '## Optional',
             '',
-            $link('Blog', '/blog'),
+            ...(Post::hasPublished('en') ? [$link('Blog', '/blog')] : []),
             $link('Arabic site', '/ar'),
             $link('Sitemap', '/sitemap.xml', 'every course page'),
         ]);

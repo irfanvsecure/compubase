@@ -67,6 +67,21 @@ class SiteTest extends TestCase
         $this->get('/course/emotional-intelligence')->assertSee('<title>Emotional Intelligence — CompuBase Training Center, Abu Dhabi</title>', false);
     }
 
+    public function test_an_empty_blog_is_not_linked_listed_or_indexed(): void
+    {
+        $this->get('/about')->assertDontSee('href="'.route('blog').'"', false);
+        $this->get('/blog')->assertOk()->assertSee('<meta name="robots" content="noindex, follow">', false);
+        $this->get('/sitemap.xml')->assertDontSee('<loc>'.url('/blog').'</loc>', false);
+        $this->get('/llms.txt')->assertDontSee(url('/blog').')');
+
+        Post::create(['locale' => 'en', 'slug' => 'first', 'title' => 'First', 'body' => 'Text', 'status' => 'published', 'published_at' => now()->subDay()]);
+        $this->get('/about')->assertSee('href="'.route('blog').'"', false);
+        $this->get('/blog')->assertDontSee('noindex');
+        $this->get('/sitemap.xml')->assertSee('<loc>'.url('/blog').'</loc>', false);
+        // the Arabic blog is still empty
+        $this->get('/ar/about')->assertDontSee('href="'.route('blog-ar').'"', false);
+    }
+
     public function test_blog_shows_only_published_posts_and_previews_drafts(): void
     {
         $live = Post::create(['locale' => 'en', 'slug' => 'live-post', 'title' => 'Live post', 'body' => "## Hello\n\nText with <script>alert(1)</script>", 'status' => 'published', 'published_at' => now()->subDay()]);

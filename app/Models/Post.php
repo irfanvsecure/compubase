@@ -25,6 +25,12 @@ class Post extends Model
         $query->where('status', 'published')->where('published_at', '<=', now());
     }
 
+    /** Whether the blog of this language ('en' or 'ar') has a published article. */
+    public static function hasPublished(string $locale): bool
+    {
+        return static::published()->where('locale', $locale)->exists();
+    }
+
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class);
