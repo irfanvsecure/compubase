@@ -85,7 +85,7 @@
       <p class="nx-lead">مركز كمبيوبيس للتدريب معهد تدريب في أبوظبي مرخّص من مؤسسة أبوظبي للتعليم والتدريب التقني والمهني (ACTVET) بترخيص رقم 725. نقدّم أكثر من 500 دورة في الإدارة وتقنية المعلومات واللغات.</p>
       <div class="nx-cta">
         <a class="nx-btn nx-btn-gold" href="{{ route('courses-ar') }}">تصفّح جميع الدورات {!! $arrow !!}</a>
-        <a class="nx-btn nx-btn-glass" href="https://wa.me/971566893378">@include('partials.wa-icon')واتساب 056 689 3378</a>
+        <a class="nx-btn nx-btn-glass" href="{{ route('whatsapp') }}">@include('partials.wa-icon')واتساب 056 689 3378</a>
       </div>
       <dl class="nx-hero-stats">
         <div><dt data-count="500" data-prefix="+" dir="ltr">+500</dt><dd>دورة</dd></div>
@@ -399,7 +399,7 @@
       <div class="nx-faq-card">
         <b>هل لديك سؤال آخر؟</b>
         <p>اتصل على 02 677 1117 أو راسلنا عبر واتساب.</p>
-        <a class="nx-btn nx-btn-gold" href="https://wa.me/971566893378">@include('partials.wa-icon')اسأل عبر واتساب</a>
+        <a class="nx-btn nx-btn-gold" href="{{ route('whatsapp') }}">@include('partials.wa-icon')اسأل عبر واتساب</a>
       </div>
     </div>
     <div class="nx-acc">
@@ -461,7 +461,7 @@
 <!-- Mobile fixed contact bar -->
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')واتساب</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')واتساب</a>
   <a class="btn btn-navy" href="{{ route('contact-ar') }}">سجّل</a>
 </div>
 

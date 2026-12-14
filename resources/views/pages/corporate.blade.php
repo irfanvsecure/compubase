@@ -70,7 +70,7 @@
 <style>@media(max-width:1024px){#corpGrid{grid-template-columns:1fr!important}}</style>
 <section class="closing"><div class="container">
   <div><div class="h2">Faster by phone.</div><p>WhatsApp 056 689 3378 with the course name and team size — we take it from there.</p></div>
-  <div class="actions"><a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp us</a></div>
+  <div class="actions"><a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp us</a></div>
 </div></section></main>
 <footer class="site">
   <div class="container">
@@ -95,7 +95,7 @@
 </footer>
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp</a>
   <a class="btn btn-navy" href="{{ route('contact') }}">Register</a>
 </div>
 

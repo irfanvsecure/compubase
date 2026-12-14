@@ -62,11 +62,11 @@
     <div class="side-box">
       <div class="h4">تواصل معنا مباشرة</div>
       <p><b style="color:var(--navy)">الهاتف</b><br><a href="tel:+97126771117" style="color:var(--gold-ink);font-weight:700">02 677 1117</a></p>
-      <p style="margin-top:12px"><b style="color:var(--navy)">واتساب</b><br><a href="https://wa.me/971566893378" style="color:var(--gold-ink);font-weight:700">056 689 3378</a></p>
+      <p style="margin-top:12px"><b style="color:var(--navy)">واتساب</b><br><a href="{{ route('whatsapp') }}" style="color:var(--gold-ink);font-weight:700">056 689 3378</a></p>
       <p style="margin-top:12px"><b style="color:var(--navy)">البريد الإلكتروني</b><br><a href="mailto:info@compubasetraining.ae">info@compubasetraining.ae</a></p>
       <p style="margin-top:12px"><b style="color:var(--navy)">العنوان</b><br>أبوظبي، الإمارات العربية المتحدة</p>
       <p style="margin-top:12px"><b style="color:var(--navy)">ساعات الدوام</b><br>الاثنين – الجمعة</p>
-      <a class="btn btn-wa" style="width:100%;margin-top:16px" href="https://wa.me/971566893378">@include('partials.wa-icon')راسلنا على واتساب الآن</a>
+      <a class="btn btn-wa" style="width:100%;margin-top:16px" href="{{ route('whatsapp') }}">@include('partials.wa-icon')راسلنا على واتساب الآن</a>
     </div>
     <div class="side-box">
       <div class="h4">كيف تصل إلينا</div>
@@ -106,7 +106,7 @@
 
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')واتساب</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')واتساب</a>
   <a class="btn btn-navy" href="{{ route('contact-ar') }}">سجّل</a>
 </div>
 

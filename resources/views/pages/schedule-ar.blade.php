@@ -80,7 +80,7 @@
 </div></section>
 <section class="closing"><div class="container">
  <div><div class="h2">التسجيل مفتوح الآن.</div><p>حصص صباحية ومسائية متاحة.</p></div>
- <div class="actions"><a class="btn btn-navy" href="{{ route('contact-ar') }}">سجّل الآن</a><a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')واتساب</a></div>
+ <div class="actions"><a class="btn btn-navy" href="{{ route('contact-ar') }}">سجّل الآن</a><a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')واتساب</a></div>
 </div></section>
 </main>
 <footer class="site">
@@ -107,7 +107,7 @@
 
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')واتساب</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')واتساب</a>
   <a class="btn btn-navy" href="{{ route('contact-ar') }}">سجّل</a>
 </div>
 

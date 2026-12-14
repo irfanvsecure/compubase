@@ -16,6 +16,9 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 // Built from the database and the site settings.
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+// Every WhatsApp button links here. robots.txt keeps crawlers out, so SEO audit tools stop reporting
+// wa.me as broken (it answers bots with 429); visitors go straight on to WhatsApp.
+Route::get('/whatsapp', fn () => redirect()->away('https://wa.me/971566893378')->header('X-Robots-Tag', 'noindex, nofollow'))->name('whatsapp');
 Route::get('/llms.txt', [SeoController::class, 'llms'])->name('llms');
 Route::get('/course-data.js', [SeoController::class, 'courseData'])->name('course-data');
 

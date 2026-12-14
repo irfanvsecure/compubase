@@ -92,7 +92,7 @@
       <p class="nx-lead">{!! $rich($intro[0]) !!}</p>
       <div class="nx-cta">
         <a class="nx-btn nx-btn-gold" href="#cat-courses" data-scroll="cat-courses">{{ $t('Browse the '.$count.' courses', 'تصفّح الدورات ('.$count.')') }} {!! $arrow !!}</a>
-        <a class="nx-btn nx-btn-glass" href="https://wa.me/971566893378">@include('partials.wa-icon'){{ $t('WhatsApp 056 689 3378', 'واتساب 056 689 3378') }}</a>
+        <a class="nx-btn nx-btn-glass" href="{{ route('whatsapp') }}">@include('partials.wa-icon'){{ $t('WhatsApp 056 689 3378', 'واتساب 056 689 3378') }}</a>
       </div>
       <dl class="nx-hero-stats">
         <div><dt data-count="{{ $count }}">{{ $count }}</dt><dd>{{ $t('courses', 'دورة') }}</dd></div>
@@ -269,7 +269,7 @@
       <div class="nx-faq-card">
         <b>{{ $t('Still have a question?', 'هل لديك سؤال آخر؟') }}</b>
         <p>{{ $t('Call 02 677 1117 or message us on WhatsApp.', 'اتصل على 02 677 1117 أو راسلنا عبر واتساب.') }}</p>
-        <a class="nx-btn nx-btn-gold" href="https://wa.me/971566893378">@include('partials.wa-icon'){{ $t('Ask on WhatsApp', 'اسأل عبر واتساب') }}</a>
+        <a class="nx-btn nx-btn-gold" href="{{ route('whatsapp') }}">@include('partials.wa-icon'){{ $t('Ask on WhatsApp', 'اسأل عبر واتساب') }}</a>
       </div>
     </div>
     <div class="nx-acc">
@@ -296,7 +296,7 @@
         @endforeach
       </div>
       <div class="nx-end-actions">
-        <a class="nx-btn nx-btn-gold" href="https://wa.me/971566893378">@include('partials.wa-icon'){{ $t('WhatsApp us', 'راسلنا عبر واتساب') }}</a>
+        <a class="nx-btn nx-btn-gold" href="{{ route('whatsapp') }}">@include('partials.wa-icon'){{ $t('WhatsApp us', 'راسلنا عبر واتساب') }}</a>
         <a class="nx-btn nx-btn-glass" href="tel:+97126771117">{{ $t('Call 02 677 1117', 'اتصل على 02 677 1117') }}</a>
       </div>
     </div>

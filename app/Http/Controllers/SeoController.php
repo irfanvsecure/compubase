@@ -126,7 +126,12 @@ class SeoController extends Controller
 
     public function robots(): Response
     {
-        $body = rtrim(Settings::get('robots_txt'))."\n\nSitemap: ".url('sitemap.xml')."\n";
+        // /whatsapp only forwards to wa.me: crawlers have nothing to read there.
+        $rules = rtrim(Settings::get('robots_txt'));
+        $rules = preg_match('/^User-agent:\s*\*\s*$/mi', $rules)
+            ? preg_replace('/^(User-agent:\s*\*\s*)$/mi', "$1\nDisallow: /whatsapp", $rules, 1)
+            : $rules."\n\nUser-agent: *\nDisallow: /whatsapp";
+        $body = $rules."\n\nSitemap: ".url('sitemap.xml')."\n";
 
         return response($body)->header('Content-Type', 'text/plain; charset=UTF-8');
     }

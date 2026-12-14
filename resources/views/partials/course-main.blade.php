@@ -74,7 +74,7 @@
     <div class="crs-actions">
       <div class="crs-links">
         <a href="{{ $corporateUrl }}">{!! $icon($ic['building']) !!}{{ $t('Request an in-house proposal', 'اطلب عرضاً للتدريب في مؤسستك') }}</a>
-        <a href="https://wa.me/971566893378" target="_blank" rel="noopener">{!! $icon($ic['chat']) !!}{{ $t('Quick enquiry', 'استفسار سريع') }}</a>
+        <a href="{{ route('whatsapp') }}" target="_blank" rel="noopener">{!! $icon($ic['chat']) !!}{{ $t('Quick enquiry', 'استفسار سريع') }}</a>
         <button type="button" data-print-outline>{!! $icon($ic['download']) !!}{{ $t('Download outline', 'تحميل مخطط الدورة') }}</button>
         <a href="tel:+97126771117">{!! $icon($ic['phone']) !!}{{ $t('Call us', 'اتصل بنا') }}</a>
       </div>
@@ -217,10 +217,10 @@
         <p>{{ $t('Our advisors will help you choose the right course, level and timing.', 'سيساعدك مستشارونا في اختيار الدورة والمستوى والتوقيت المناسب.') }}</p>
         <ul>
           <li><a href="tel:+97126771117">{!! $icon($ic['phone']) !!}<span dir="ltr">02 677 1117</span></a></li>
-          <li><a href="https://wa.me/971566893378" target="_blank" rel="noopener">{!! $icon($ic['chat']) !!}<span dir="ltr">+971 56 689 3378</span></a></li>
+          <li><a href="{{ route('whatsapp') }}" target="_blank" rel="noopener">{!! $icon($ic['chat']) !!}<span dir="ltr">+971 56 689 3378</span></a></li>
           <li><a href="mailto:info@compubasetraining.ae">{!! $icon($ic['mail']) !!}<span>info@compubasetraining.ae</span></a></li>
         </ul>
-        <a class="btn btn-wa" href="https://wa.me/971566893378" target="_blank" rel="noopener">@include('partials.wa-icon'){{ $t('Chat on WhatsApp', 'تحدث عبر واتساب') }}</a>
+        <a class="btn btn-wa" href="{{ route('whatsapp') }}" target="_blank" rel="noopener">@include('partials.wa-icon'){{ $t('Chat on WhatsApp', 'تحدث عبر واتساب') }}</a>
       </aside>
     </div>
 

@@ -84,7 +84,7 @@
       <p class="nx-lead">CompuBase Training is an Abu Dhabi training institute licensed by ACTVET under licence No. 725. We offer +500 courses in management, IT and languages.</p>
       <div class="nx-cta">
         <a class="nx-btn nx-btn-gold" href="{{ route('courses') }}">Browse all courses {!! $arrow !!}</a>
-        <a class="nx-btn nx-btn-glass" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp 056 689 3378</a>
+        <a class="nx-btn nx-btn-glass" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp 056 689 3378</a>
       </div>
       <dl class="nx-hero-stats">
         <div><dt data-count="500" data-prefix="+">+500</dt><dd>courses</dd></div>
@@ -398,7 +398,7 @@
       <div class="nx-faq-card">
         <b>Still have a question?</b>
         <p>Call 02 677 1117 or message us on WhatsApp.</p>
-        <a class="nx-btn nx-btn-gold" href="https://wa.me/971566893378">@include('partials.wa-icon')Ask on WhatsApp</a>
+        <a class="nx-btn nx-btn-gold" href="{{ route('whatsapp') }}">@include('partials.wa-icon')Ask on WhatsApp</a>
       </div>
     </div>
     <div class="nx-acc">
@@ -460,7 +460,7 @@
 <!-- Mobile fixed contact bar -->
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp</a>
   <a class="btn btn-navy" href="{{ route('contact') }}">Register</a>
 </div>
 

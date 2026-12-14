@@ -76,7 +76,7 @@
 </div></section>
 <section class="closing"><div class="container">
  <div><div class="h2">Registration is now open.</div><p>Morning and evening classes are available.</p></div>
- <div class="actions"><a class="btn btn-navy" href="{{ route('contact') }}">Register now</a><a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp</a></div>
+ <div class="actions"><a class="btn btn-navy" href="{{ route('contact') }}">Register now</a><a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp</a></div>
 </div></section>
 </main>
 <footer class="site">
@@ -102,7 +102,7 @@
 </footer>
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp</a>
   <a class="btn btn-navy" href="{{ route('contact') }}">Register</a>
 </div>
 

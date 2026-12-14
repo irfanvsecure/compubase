@@ -67,6 +67,16 @@ class SiteTest extends TestCase
         $this->get('/course/emotional-intelligence')->assertSee('<title>Emotional Intelligence — CompuBase Training Center, Abu Dhabi</title>', false);
     }
 
+    public function test_whatsapp_links_go_through_a_route_crawlers_skip(): void
+    {
+        $this->get('/')->assertSee('href="'.route('whatsapp').'"', false)->assertDontSee('wa.me/');
+        $this->get('/whatsapp')->assertRedirect('https://wa.me/971566893378')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/robots.txt')->assertSee("User-agent: *\nDisallow: /whatsapp", false);
+
+        Settings::set('robots_txt', "User-agent: Googlebot\nAllow: /");
+        $this->get('/robots.txt')->assertSee("User-agent: *\nDisallow: /whatsapp", false)->assertSee('User-agent: Googlebot');
+    }
+
     public function test_an_empty_blog_is_not_linked_listed_or_indexed(): void
     {
         $this->get('/about')->assertDontSee('href="'.route('blog').'"', false);

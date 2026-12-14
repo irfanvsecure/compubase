@@ -55,11 +55,11 @@
     <div class="side-box">
       <div class="h4">Reach us directly</div>
       <p><b style="color:var(--navy)">Phone</b><br><a href="tel:+97126771117" style="color:var(--gold-ink);font-weight:700">02 677 1117</a></p>
-      <p style="margin-top:12px"><b style="color:var(--navy)">WhatsApp</b><br><a href="https://wa.me/971566893378" style="color:var(--gold-ink);font-weight:700">056 689 3378</a></p>
+      <p style="margin-top:12px"><b style="color:var(--navy)">WhatsApp</b><br><a href="{{ route('whatsapp') }}" style="color:var(--gold-ink);font-weight:700">056 689 3378</a></p>
       <p style="margin-top:12px"><b style="color:var(--navy)">Email</b><br><a href="mailto:info@compubasetraining.ae">info@compubasetraining.ae</a></p>
       <p style="margin-top:12px"><b style="color:var(--navy)">Address</b><br>Abu Dhabi, United Arab Emirates</p>
       <p style="margin-top:12px"><b style="color:var(--navy)">Office hours</b><br>Monday to Friday</p>
-      <a class="btn btn-wa" style="width:100%;margin-top:16px" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp us now</a>
+      <a class="btn btn-wa" style="width:100%;margin-top:16px" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp us now</a>
     </div>
     <div class="side-box">
       <div class="h4">Find us</div>
@@ -95,7 +95,7 @@
 </footer>
 <div class="mobile-bar">
   <a class="btn call" href="tel:+97126771117">📞</a>
-  <a class="btn btn-wa" href="https://wa.me/971566893378">@include('partials.wa-icon')WhatsApp</a>
+  <a class="btn btn-wa" href="{{ route('whatsapp') }}">@include('partials.wa-icon')WhatsApp</a>
   <a class="btn btn-navy" href="{{ route('contact') }}">Register</a>
 </div>
 
