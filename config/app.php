@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // The live address of the site, for Google Search Console and Core Web Vitals (app/Google).
+    'site_url' => rtrim(env('SITE_URL', 'https://compubasetraining.ae'), '/'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

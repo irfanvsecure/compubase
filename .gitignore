@@ -26,3 +26,7 @@ Thumbs.db
 # Images uploaded through the MCP server live only on the server.
 /uploads/*
 !/uploads/.htaccess
+
+# Google service account keys never belong in the repository
+/google-keys/
+*-google.json

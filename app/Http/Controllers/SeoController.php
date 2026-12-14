@@ -33,7 +33,8 @@ class SeoController extends Controller
         return $pages;
     }
 
-    public function sitemap(): Response
+    /** The pages /sitemap.xml lists: every public page except noindex ones and duplicate courses. */
+    public static function sitemapPages(): array
     {
         $hidden = SeoMeta::where('robots', 'like', '%noindex%')->pluck('path')->flip();
         // A course entered twice has its canonical on the first entry: only that one is listed.
@@ -42,9 +43,13 @@ class SeoController extends Controller
                 $hidden['/course/'.$course['slug']] = $hidden['/ar/course/'.$course['slug']] = true;
             }
         }
-        $urls = array_filter(self::pages(), fn ($page) => ! isset($hidden[$page['path']]));
 
-        return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml; charset=UTF-8');
+        return array_values(array_filter(self::pages(), fn ($page) => ! isset($hidden[$page['path']])));
+    }
+
+    public function sitemap(): Response
+    {
+        return response()->view('sitemap', ['urls' => self::sitemapPages()])->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
     /** The course lists the home page's cards and course finder use, kept out of the page's HTML. */

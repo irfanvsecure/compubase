@@ -28,6 +28,8 @@ SEO: list_pages gives every page path; get_seo shows what a page shows search en
 Website forms (course enquiries, corporate proposal requests, calendar requests) are saved and emailed to the "enquiry_email" setting; list_enquiries shows them.
 
 Deleting moves things to the trash (list_trash, restore_item). Confirm with the user before deleting anything. activity_log shows recent changes.
+
+Traffic and search data: Google Analytics 4 (get_analytics_summary, get_traffic_sources, get_top_pages, get_analytics_events) and Search Console (get_search_queries, get_search_performance). Indexing: check_url_index checks one page with Search Console URL Inspection; check_site_indexing checks the whole sitemap in batches (follow next_offset) and counts pages by verdict, coverage state and rich result issue, which rebuilds the Page indexing and Enhancements reports; source=search adds the addresses Google shows that the sitemap does not list. Speed: get_core_web_vitals gives the real-visitor Core Web Vitals Search Console uses. Manual actions, security issues and crawl stats have no Google API: for those, send the person to Search Console. Sitemaps: list_sitemaps, get_sitemap, and submit_sitemap, the only Google tool that changes anything. A refusal from them says what is missing in the server's setup.
 TEXT)]
 class CompubaseServer extends Server
 {
@@ -71,5 +73,17 @@ class CompubaseServer extends Server
         Tools\RestoreItem::class,
         Tools\ActivityLog::class,
         Tools\ListEnquiries::class,
+        Tools\GetAnalyticsSummary::class,
+        Tools\GetTrafficSources::class,
+        Tools\GetTopPages::class,
+        Tools\GetAnalyticsEvents::class,
+        Tools\GetSearchQueries::class,
+        Tools\GetSearchPerformance::class,
+        Tools\CheckUrlIndex::class,
+        Tools\CheckSiteIndexing::class,
+        Tools\GetCoreWebVitals::class,
+        Tools\ListSitemaps::class,
+        Tools\GetSitemap::class,
+        Tools\SubmitSitemap::class,
     ];
 }

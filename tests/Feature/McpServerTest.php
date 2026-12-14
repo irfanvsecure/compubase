@@ -94,7 +94,7 @@ class McpServerTest extends TestCase
     public function test_it_lists_every_tool(): void
     {
         $tools = array_map(fn ($file) => 'App\\Mcp\\Tools\\'.basename($file, '.php'), glob(app_path('Mcp/Tools/*.php')));
-        $tools = array_values(array_filter($tools, fn ($class) => $class !== Tools\SiteTool::class));
+        $tools = array_values(array_filter($tools, fn ($class) => ! in_array($class, [Tools\SiteTool::class, Tools\GoogleTool::class], true)));
 
         CompubaseServer::actingAs($this->admin)->tools()->assertRegistered($tools);
     }
