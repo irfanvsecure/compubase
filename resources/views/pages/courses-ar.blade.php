@@ -59,7 +59,7 @@
   <p class="catalog-count" aria-live="polite"></p>
   <div class="course-grid">
   @foreach (Catalog::courses() as $course)
-    @include('partials.course-card', ['ar' => true])
+    @include('partials.course-card', ['ar' => true, 'summaryLength' => 70])
   @endforeach
   </div>
   <nav class="pager" aria-label="صفحات الدورات" hidden>

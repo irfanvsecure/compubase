@@ -48,11 +48,30 @@ class PageTexts
     /** Apply the changes to a page's HTML. */
     public static function apply(string $html, iterable $texts): string
     {
+        $html = self::links($html);
         foreach ($texts as $text) {
-            $html = self::replace($html, $text->find, $text->replace, $text->is_html, $text->link)[0];
+            // saved markup may still hold an address links() has changed in the page
+            [$find, $replace] = $text->is_html ? [self::links($text->find), self::links($text->replace)] : [$text->find, $text->replace];
+            $html = self::replace($html, $find, $replace, $text->is_html, $text->link)[0];
         }
 
-        return $html;
+        return self::links($html);
+    }
+
+    /**
+     * One address for each place, wherever the link was written (a view, category copy or a saved text):
+     * the home page with its final slash, as in its canonical, so crawlers do not count two home pages;
+     * and WhatsApp through /whatsapp, which robots.txt keeps crawlers out of.
+     */
+    public static function links(string $html): string
+    {
+        $home = rtrim(url('/'), '/');
+
+        return str_replace(
+            ['href="'.$home.'"', 'href="https://wa.me/971566893378"'],
+            ['href="'.$home.'/"', 'href="'.route('whatsapp').'"'],
+            $html,
+        );
     }
 
     /** Elements a link must not be put inside. */

@@ -1,4 +1,4 @@
-{{-- Course card: home, /courses and category pages. $ar: Arabic. The title link covers the whole card;
+{{-- Course card: home, /courses and category pages. $ar: Arabic. $summaryLength: characters of the summary. The title link covers the whole card;
      "Enquire" sits above it and opens the contact form with this course chosen. Keep js/compubase.js renderGrid() in step. --}}
 @use('App\Support\Catalog')
 @php
@@ -25,7 +25,7 @@
   </div>
   <div class="cp-body">
     <h3><a class="cp-link" href="{{ Catalog::url($course, $ar) }}">{{ $title }}</a></h3>
-    @if ($sum = Catalog::summary($course, $ar))<p>{{ $sum }}</p>@endif
+    @if ($sum = Catalog::cardSummary($course, $ar, $summaryLength ?? 110))<p>{{ $sum }}</p>@endif
     <ul class="cp-meta">
       <li>@include('partials.card-icon', ['i' => 'calendar']){{ $t('Mon – Fri', 'الاثنين – الجمعة') }}</li>
       <li>@include('partials.card-icon', ['i' => 'sun']){{ $t('Morning or evening', 'صباحي أو مسائي') }}</li>

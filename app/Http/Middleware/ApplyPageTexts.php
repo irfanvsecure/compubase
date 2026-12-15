@@ -25,11 +25,9 @@ class ApplyPageTexts
         try {
             $texts = PageTexts::for($path);
         } catch (Throwable) {
-            return $response; // e.g. before the migration has run
+            $texts = []; // e.g. before the migration has run
         }
-        if ($texts->isNotEmpty()) {
-            $response->setContent(PageTexts::apply((string) $response->getContent(), $texts));
-        }
+        $response->setContent(PageTexts::apply((string) $response->getContent(), $texts));
 
         return $response;
     }

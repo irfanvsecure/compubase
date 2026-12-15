@@ -197,6 +197,20 @@ class Catalog
         return $course['summary'][$ar ? 'ar' : 'en'] ?? null;
     }
 
+    /**
+     * The summary as a course card shows it: cut at a word to about the two lines the card has room for.
+     * The full text is on the course's own page; repeated on every card it made the lists long and hard to read.
+     */
+    public static function cardSummary(array $course, bool $ar = false, int $length = 110): ?string
+    {
+        $summary = trim((string) self::summary($course, $ar));
+        if (mb_strlen($summary) <= $length) {
+            return $summary ?: null;
+        }
+
+        return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($summary, 0, $length + 1)), ' ,;:–—-.').'…';
+    }
+
     /** URL of the course photo, or null when there is none. */
     public static function photo(array $course): ?string
     {
@@ -374,7 +388,7 @@ class Catalog
             'catName' => self::category($c, $ar),
             'title' => self::title($c, $ar),
             'dur' => self::duration($c['days'], $ar),
-            'summary' => self::summary($c, $ar),
+            'summary' => self::cardSummary($c, $ar),
             'url' => self::url($c, $ar),
             'enquire' => url(($ar ? 'ar/' : '').'contact').'?course='.$c['slug'].'#contactGrid',
             'photo' => self::photo($c),

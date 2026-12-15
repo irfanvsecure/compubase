@@ -67,6 +67,26 @@ class SiteTest extends TestCase
         $this->get('/course/emotional-intelligence')->assertSee('<title>Emotional Intelligence — CompuBase Training Center, Abu Dhabi</title>', false);
     }
 
+    public function test_home_links_match_its_canonical_and_saved_texts_follow(): void
+    {
+        $home = rtrim(url('/'), '/');
+        // saved before the addresses changed: both the text looked for and its replacement hold old links
+        \App\Models\PageText::create(['path' => '/about', 'find' => '<li><a href="'.$home.'">Home</a></li>', 'replace' => '<li><a href="'.$home.'">Start</a> <a href="https://wa.me/971566893378">Chat</a></li>', 'is_html' => true]);
+        $this->get('/about')->assertSee('<li><a href="'.$home.'/">Start</a> <a href="'.route('whatsapp').'">Chat</a></li>', false)
+            ->assertDontSee('href="'.$home.'"', false)->assertDontSee('wa.me/');
+        $this->get('/sitemap.xml')->assertSee('<loc>'.$home.'/</loc>', false)->assertDontSee('<loc>'.$home.'</loc>', false);
+    }
+
+    public function test_course_cards_show_a_short_summary(): void
+    {
+        $course = collect(\App\Support\Catalog::courses())->first(fn ($c) => mb_strlen((string) \App\Support\Catalog::summary($c)) > 200);
+        $short = \App\Support\Catalog::cardSummary($course);
+        $this->assertLessThanOrEqual(111, mb_strlen($short));
+        $this->assertStringEndsWith('…', $short);
+        $this->assertStringStartsWith(mb_substr($short, 0, -1), \App\Support\Catalog::summary($course));
+        $this->get('/course-category/'.$course['cats'][0])->assertSee($short)->assertDontSee(\App\Support\Catalog::summary($course));
+    }
+
     public function test_whatsapp_links_go_through_a_route_crawlers_skip(): void
     {
         $this->get('/')->assertSee('href="'.route('whatsapp').'"', false)->assertDontSee('wa.me/');
