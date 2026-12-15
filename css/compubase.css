@@ -1122,7 +1122,6 @@ button.dl-link:hover{text-decoration:underline}
 .cp-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,28,57,.55),transparent 55%)}
 .cp-mark{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:var(--gold-light);background:radial-gradient(circle at 70% 20%,#1B3A6B,var(--navy-deep))}
 .cp-days{position:absolute;z-index:1;bottom:12px;inset-inline-start:14px;display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--navy-deep);font-size:13px;font-weight:800;line-height:26px;padding:0 10px;border-radius:4px}
-.cp-days .cp-ic{width:14px;height:14px;color:inherit}
 .cp-body{padding:20px 22px 18px;display:flex;flex-direction:column;flex:1}
 .cp-body h3,.cp-body .h3{font-size:20px;line-height:1.3;margin-bottom:8px}
 .cp-body p{font-size:15px;line-height:24px;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:16px}
@@ -1141,7 +1140,13 @@ button.dl-link:hover{text-decoration:underline}
 .cp-meta{list-style:none;margin:0 0 16px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .cp-meta li{display:flex;align-items:center;gap:7px;font-size:13px;line-height:18px;color:var(--text);min-width:0;margin:0;padding:0}
 .cp-meta li::before{content:none}
-.cp-ic{flex:none;color:var(--gold)}
+/* Card icons are masks, not inline SVG: /courses has 400+ cards with five icons each */
+.course-card .cp-days::before,.course-card .cp-meta li::before{content:"";position:static;flex:none;width:16px;height:16px;margin:0;border-radius:0;background:var(--gold);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.course-card .cp-days::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");width:14px;height:14px;background:currentColor}
+.course-card .cp-meta li:nth-child(1)::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.course-card .cp-meta li:nth-child(2)::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E")}
+.course-card .cp-meta li:nth-child(3)::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E")}
+.course-card .cp-meta li:nth-child(4)::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E")}
 .cp-actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cp-btn{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;text-align:center;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .cp-btn-ghost{border:1px solid var(--navy);color:var(--navy)}

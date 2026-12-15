@@ -84,7 +84,15 @@ class SiteTest extends TestCase
         $this->assertLessThanOrEqual(111, mb_strlen($short));
         $this->assertStringEndsWith('…', $short);
         $this->assertStringStartsWith(mb_substr($short, 0, -1), \App\Support\Catalog::summary($course));
-        $this->get('/course-category/'.$course['cats'][0])->assertSee($short)->assertDontSee(\App\Support\Catalog::summary($course));
+        $this->get('/course-category/'.$course['cats'][0])->assertSee('<p>'.e($short).'</p>', false)->assertDontSee(\App\Support\Catalog::summary($course));
+    }
+
+    public function test_the_all_courses_page_stays_light(): void
+    {
+        $html = $this->get('/courses')->assertOk()->getContent();
+        $this->assertStringContainsString('data-sum="', $html);
+        $text = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('~<(script|style)\b.*?</\1>~s', '', $html))));
+        $this->assertGreaterThan(0.11, strlen($text) / strlen($html), 'text to HTML ratio');
     }
 
     public function test_whatsapp_links_go_through_a_route_crawlers_skip(): void

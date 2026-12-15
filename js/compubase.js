@@ -12,35 +12,27 @@ const AR = String(window.INITIAL_PAGE || '').endsWith('-ar');
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
 /* ---------------- Render featured cards ---------------- */
-// Card icons: same paths as resources/views/partials/card-icon.blade.php.
-const ICONS={
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>'
-};
 const grid=document.getElementById('courseGrid');
 function renderGrid(list){
   if(!grid) return;
   grid.innerHTML='';
   // Same markup as resources/views/partials/course-card.blade.php.
-  const t=(en,ar)=>AR?ar:en, ic=n=>`<svg class="cp-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+  const t=(en,ar)=>AR?ar:en;
   list.slice(0,10).forEach(c=>{
     const media=c.photo
       ?`<img src="${esc(c.photo)}" alt="" loading="lazy">`
       :`<div class="cp-mark">${esc(c.mark||'?')}</div>`;
     grid.insertAdjacentHTML('beforeend',`
     <article class="cp-card course-card">
-      <div class="cp-photo">${media}<span class="cp-cat">${esc(c.catName)}</span><span class="cp-days">${ic('clock')}${esc(c.dur)}</span></div>
+      <div class="cp-photo">${media}<span class="cp-cat">${esc(c.catName)}</span><span class="cp-days">${esc(c.dur)}</span></div>
       <div class="cp-body">
         <h3><a class="cp-link" href="${esc(c.url)}">${esc(c.title)}</a></h3>
         ${c.summary?`<p>${esc(c.summary)}</p>`:''}
         <ul class="cp-meta">
-          <li>${ic('calendar')}${t('Mon – Fri','الاثنين – الجمعة')}</li>
-          <li>${ic('sun')}${t('Morning or evening','صباحي أو مسائي')}</li>
-          <li>${ic('pin')}${t('Abu Dhabi or in-house','أبوظبي أو مؤسستك')}</li>
-          <li>${ic('award')}${t('Certificate','شهادة إتمام')}</li>
+          <li>${t('Mon – Fri','الاثنين – الجمعة')}</li>
+          <li>${t('Morning or evening','صباحي أو مسائي')}</li>
+          <li>${t('Abu Dhabi or in-house','أبوظبي أو مؤسستك')}</li>
+          <li>${t('Certificate','شهادة إتمام')}</li>
         </ul>
         <div class="cp-actions">
           <span class="cp-btn cp-btn-ghost" aria-hidden="true">${t('View course','عرض الدورة')}</span>
@@ -317,6 +309,8 @@ document.querySelectorAll('.catalog').forEach(box=>{
   page=Math.min(Math.max(1,page),total);
   const start=(page-1)*perPage, shown=list.slice(start,start+perPage);
   cards.forEach(c=>c.style.display=shown.includes(c)?'':'none');
+  // Summaries wait in data-sum until their card is shown.
+  shown.forEach(c=>{if(c.dataset.sum){const p=document.createElement('p');p.textContent=c.dataset.sum;c.querySelector('.cp-meta').before(p);delete c.dataset.sum;}});
   tabs.forEach(t=>{const on=t.dataset.group===group;t.classList.toggle('active',on);t.setAttribute('aria-pressed',on)});
   chips.forEach(c=>{const on=c.dataset.cat===cat;c.hidden=c.dataset.g!==group;c.classList.toggle('active',on);c.setAttribute('aria-pressed',on)});
   rail.hidden=group==='all';
