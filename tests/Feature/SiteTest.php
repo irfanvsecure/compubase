@@ -87,6 +87,13 @@ class SiteTest extends TestCase
         $this->get('/course-category/'.$course['cats'][0])->assertSee('<p>'.e($short).'</p>', false)->assertDontSee(\App\Support\Catalog::summary($course));
     }
 
+    public function test_the_arabic_home_links_the_courses_the_english_home_features(): void
+    {
+        foreach (['data-analysis-and-reporting-techniques-using-excel', 'project-management-professional-pmp', 'events-and-conferences-management'] as $slug) {
+            $this->get('/ar')->assertSee('href="'.url('/ar/course/'.$slug).'"', false);
+        }
+    }
+
     public function test_the_all_courses_page_stays_light(): void
     {
         $html = $this->get('/courses')->assertOk()->getContent();

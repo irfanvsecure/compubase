@@ -198,7 +198,7 @@
           <span class="nx-kicker">02 — تقنية المعلومات والبيانات والأمن</span>
           <h2 class="nx-h2">احجز مقعدك في دورات تقنية المعلومات والبيانات والأمن</h2>
           <p>تشمل <a href="{{ route('categories-ar') }}">دورات تقنية المعلومات في الإمارات</a> لدينا الحوسبة السحابية والبرمجة وإدارة خدمات تقنية المعلومات وغيرها. وتُعدّ دورة <a href="{{ $course('aws-certified-cloud-practitioner') }}">{{ $t('aws-certified-cloud-practitioner') }}</a> نقطة انطلاق شائعة.</p>
-          <p>البيانات هي المجال الذي يرغب كثيرون في التطوّر فيه الآن. فإن كانت التقارير ولوحات المعلومات جزءاً من يومك، فإن دورة محلل البيانات في الإمارات تبني لك هذا الأساس. أما دورة علم البيانات في الإمارات فتذهب أبعد من ذلك، مع خيارات مثل <a href="{{ $course('artificial-intelligence-using-python') }}">{{ $t('artificial-intelligence-using-python') }}</a> و<a href="{{ $course('apache-pyspark-using-databricks') }}">{{ $t('apache-pyspark-using-databricks') }}</a>. ستجدها جميعاً في <a href="{{ $cat('ai-and-data-science') }}">فئة الذكاء الاصطناعي وعلوم البيانات</a>.</p>
+          <p>البيانات هي المجال الذي يرغب كثيرون في التطوّر فيه الآن. فإن كانت التقارير ولوحات المعلومات جزءاً من يومك، فإن دورة محلل البيانات في الإمارات تبني لك هذا الأساس، ويمكنك البدء بدورة <a href="{{ $course('data-analysis-and-reporting-techniques-using-excel') }}">{{ $t('data-analysis-and-reporting-techniques-using-excel') }}</a>. أما دورة علم البيانات في الإمارات فتذهب أبعد من ذلك، مع خيارات مثل <a href="{{ $course('artificial-intelligence-using-python') }}">{{ $t('artificial-intelligence-using-python') }}</a> و<a href="{{ $course('apache-pyspark-using-databricks') }}">{{ $t('apache-pyspark-using-databricks') }}</a>. ستجدها جميعاً في <a href="{{ $cat('ai-and-data-science') }}">فئة الذكاء الاصطناعي وعلوم البيانات</a>.</p>
           <p>تأتي دورات الأمن في الإمارات لدينا في مسارين.</p>
           <div class="nx-tracks">
             <a class="nx-track nx-spot" href="{{ $cat('cyber-security') }}">
@@ -228,14 +228,14 @@
             </div>
             <div class="nx-stack-item">
               <h3>نادراً ما تتعثّر المشاريع في لحظة واحدة كبيرة.</h3>
-              <p>بل تنزلق قليلاً كل أسبوع. تعلّمك <a href="{{ $cat('project-management') }}">دورات إدارة المشاريع في الإمارات</a> لدينا، ومنها <a href="{{ $course('agile-project-management') }}">{{ $t('agile-project-management') }}</a>، كيف تحدّد النطاق، وتبني جدولاً زمنياً واقعياً، وتكتشف المشكلات مبكراً.</p>
+              <p>بل تنزلق قليلاً كل أسبوع. تعلّمك <a href="{{ $cat('project-management') }}">دورات إدارة المشاريع في الإمارات</a> لدينا، ومنها <a href="{{ $course('agile-project-management') }}">{{ $t('agile-project-management') }}</a> و<a href="{{ $course('project-management-professional-pmp') }}">{{ $t('project-management-professional-pmp') }}</a>، كيف تحدّد النطاق، وتبني جدولاً زمنياً واقعياً، وتكتشف المشكلات مبكراً.</p>
             </div>
             <div class="nx-stack-item">
               <h3>السلامة أمر مختلف.</h3>
               <p>أي خطأ فيها قد يؤدي إلى إصابة أحدهم. تتضمّن دورات السلامة في الإمارات لدينا، ضمن <a href="{{ $cat('health-safety-and-environment') }}">برامج الصحة والسلامة والبيئة</a>، دورتي <a href="{{ $course('behavior-based-safety') }}">{{ $t('behavior-based-safety') }}</a> و<a href="{{ $course('emergency-response-planning-crisis-management-for-hazardous-environments') }}">التخطيط للاستجابة في حالات الطوارئ</a> للمشرفين وفرق المواقع.</p>
             </div>
           </div>
-          <p class="nx-aside">إن كنت تبحث عن دورات إدارة الفعاليات في الإمارات، فاطّلع على <a href="{{ $cat('public-relations-and-media-training') }}">دورات العلاقات العامة والإعلام</a> لدينا، فهي تغطي جوانب التخطيط والرسائل في عمليات الإطلاق والفعاليات العامة.</p>
+          <p class="nx-aside">إن كنت تبحث عن دورات إدارة الفعاليات في الإمارات، فاطّلع على <a href="{{ $cat('public-relations-and-media-training') }}">دورات العلاقات العامة والإعلام</a> لدينا، فهي تغطي جوانب التخطيط والرسائل في عمليات الإطلاق والفعاليات العامة. ولمنظّمي الفعاليات نقدّم أيضاً دورة <a href="{{ $course('events-and-conferences-management') }}">{{ $t('events-and-conferences-management') }}</a>.</p>
         </article>
       </div>
     </div>
