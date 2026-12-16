@@ -94,6 +94,14 @@ class SiteTest extends TestCase
         }
     }
 
+    public function test_every_footer_links_the_popular_courses(): void
+    {
+        foreach (['', '/about', '/categories', '/courses', '/course-category/english-courses', '/course/critical-thinking', '/privacy', '/partners', '/blog'] as $path) {
+            $this->get($path ?: '/')->assertSee('href="'.url('/course/data-analysis-and-reporting-techniques-using-excel').'"', false);
+            $this->get('/ar'.$path)->assertSee('href="'.url('/ar/course/data-analysis-and-reporting-techniques-using-excel').'"', false);
+        }
+    }
+
     public function test_the_all_courses_page_stays_light(): void
     {
         $html = $this->get('/courses')->assertOk()->getContent();
