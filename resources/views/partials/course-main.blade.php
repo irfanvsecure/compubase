@@ -10,7 +10,7 @@
     $rich = fn ($text) => Catalog::richText($text, $ar);
     $catName = $ar ? $course['catAr'] : $course['catEn'];
     $catUrl = Catalog::categoryUrl($course['cat'], $ar);
-    $contactUrl = route($ar ? 'contact-ar' : 'contact', ['course' => $course['slug']]).'#contact-form';
+    $contactUrl = Catalog::enquireUrl($course, $ar);
     $corporateUrl = route($ar ? 'corporate-ar' : 'corporate');
     $modules = $content ? count($content['outline'] ?? []) : 0;
     // "Why attend" in the hero: the course summary, or the first overview paragraph.

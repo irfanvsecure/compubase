@@ -10,7 +10,7 @@
     $t = fn ($en, $arText) => $ar ? $arText : $en;
     $sum = Catalog::cardSummary($course, $ar);
     $lazySummary = $lazySummary ?? false;
-    $enquire = url(($ar ? 'ar/' : '').'contact').'?course='.$course['slug'].'#contactGrid';
+    $enquire = Catalog::enquireUrl($course, $ar);
 @endphp
 <article class="cp-card course-card"
    data-cats="{{ implode(' ', $course['cats']) }}"

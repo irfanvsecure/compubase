@@ -197,7 +197,13 @@ function showTab(id,remember){
 }
 document.querySelectorAll('.tabs [data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showTab(a.dataset.tab,true)}));
 function bootPage(){
- const hash=decodeURIComponent((location.hash||'').replace(/^#\/?/, ''));
+ let hash=decodeURIComponent((location.hash||'').replace(/^#\/?/, ''));
+ // /contact#course=<English course name>: choose the course in the form, then scroll to it (Catalog::enquireUrl()).
+ if(hash.startsWith('course=')){
+  const sel=document.querySelector('#contact-form select[name="course"]'), name=hash.slice(7);
+  if(sel&&[...sel.options].some(o=>o.value===name)) sel.value=name;
+  hash='contactGrid';
+ }
  const legacy=showTab(hash,false)?'':hash;
  if(legacy){
   const [p,s]=legacy.split('/');

@@ -211,6 +211,15 @@ class Catalog
         return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($summary, 0, $length + 1)), ' ,;:–—-.').'…';
     }
 
+    /**
+     * The contact form with this course chosen. The course is in the #fragment (read by bootPage() in
+     * js/compubase.js), not in ?course=, so search engines see one contact page instead of one per course.
+     */
+    public static function enquireUrl(array $course, bool $ar = false): string
+    {
+        return url($ar ? '/ar/contact' : '/contact').'#course='.rawurlencode($course['en']);
+    }
+
     /** URL of the course photo, or null when there is none. */
     public static function photo(array $course): ?string
     {
@@ -390,7 +399,7 @@ class Catalog
             'dur' => self::duration($c['days'], $ar),
             'summary' => self::cardSummary($c, $ar),
             'url' => self::url($c, $ar),
-            'enquire' => url(($ar ? 'ar/' : '').'contact').'?course='.$c['slug'].'#contactGrid',
+            'enquire' => self::enquireUrl($c, $ar),
             'photo' => self::photo($c),
             'mark' => mb_strtoupper(mb_substr(preg_replace('/^(the|a|an)\s+/i', '', $c['en']), 0, 1)),
         ], self::courses());

@@ -55,7 +55,7 @@
     <div class="header-actions">
       <a class="lang-btn" href="{{ Catalog::url($course) }}" lang="en">EN</a>
       <a class="btn btn-outline" href="{{ route('corporate-ar') }}">استفسر الآن</a>
-      <a class="btn btn-navy" href="{{ route('contact-ar', ['course' => $course['slug']]) }}#contact-form">سجّل الآن</a>
+      <a class="btn btn-navy" href="{{ Catalog::enquireUrl($course, true) }}">سجّل الآن</a>
       <button class="menu-toggle" onclick="this.closest('header').classList.toggle('open')">☰</button>
     </div>
   </div>

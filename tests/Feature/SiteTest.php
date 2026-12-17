@@ -178,6 +178,18 @@ class SiteTest extends TestCase
         $this->get('/contact?course=emotional-intelligence')->assertDontSee('hreflang=', false)->assertSee('<link rel="canonical" href="'.url('/contact').'">', false);
     }
 
+    public function test_enquire_links_add_no_address_per_course(): void
+    {
+        $course = \App\Support\Catalog::find('emotional-intelligence');
+        foreach (['', '/ar'] as $ar) {
+            foreach (['/courses', '/course/emotional-intelligence', '/course-category/'.$course['cats'][0]] as $path) {
+                $this->get($ar.$path)->assertSee('href="'.url($ar.'/contact').'#course=Emotional%20Intelligence"', false)->assertDontSee('contact?course=', false);
+            }
+            $this->get($ar.'/contact')->assertSee('<option value="Emotional Intelligence"', false);
+        }
+        $this->get('/contact?course=emotional-intelligence')->assertSee('<option value="Emotional Intelligence" selected', false);
+    }
+
     public function test_long_titles_lose_the_brand_suffix(): void
     {
         $this->get('/course/accounting-and-finance-policies-and-procedures')
