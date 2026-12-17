@@ -190,6 +190,13 @@ class SiteTest extends TestCase
         $this->get('/contact?course=emotional-intelligence')->assertSee('<option value="Emotional Intelligence" selected', false);
     }
 
+    public function test_saved_redirects_answer_head_requests_too(): void
+    {
+        \App\Models\Redirect::create(['from_path' => '/old-page', 'to_path' => '/about', 'status_code' => 301]);
+        $this->get('/old-page')->assertStatus(301)->assertRedirect(url('/about'));
+        $this->call('HEAD', '/old-page')->assertStatus(301)->assertRedirect(url('/about'));
+    }
+
     public function test_long_titles_lose_the_brand_suffix(): void
     {
         $this->get('/course/accounting-and-finance-policies-and-procedures')
